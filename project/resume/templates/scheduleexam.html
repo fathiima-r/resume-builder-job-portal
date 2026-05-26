@@ -1,0 +1,114 @@
+{% extends 'company_header.html' %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #f1f5f9;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .custom-container {
+        max-width: 750px;
+        background-color: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+        padding: 40px;
+        margin: 60px auto;
+    }
+
+    h2 {
+        text-align: center;
+        color: #1e3a8a;
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+
+    form label {
+        font-weight: 500;
+        color: #374151;
+        margin-top: 10px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+
+    .alert-info {
+        background-color: #e9f5ff;
+        color: #084298;
+        border: 1px solid #b6e0fe;
+        font-weight: 500;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+    }
+
+    .btn-primary, .btn-secondary {
+        padding: 18px 28px;
+        font-size: 16px;
+        border-radius: 10px;
+        font-weight: 500;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background-color: #5a6268;
+    }
+
+    .btn-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 25px;
+    }
+</style>
+
+<div class="custom-container">
+    <h2>
+        {% if form.instance.pk %}
+            Edit Exam Schedule for {{ job.job_name }}
+        {% else %}
+            Add Exam Schedule for {{ job.job_name }}
+        {% endif %}
+    </h2>
+
+    {% if form.instance.pk %}
+        <div class="alert alert-info text-center">
+            Exam Already Scheduled for {{ form.instance.exam_date }} at {{ form.instance.exam_time }}.
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="btn-container">
+            <button type="submit" class="btn btn-primary">
+                {% if form.instance.pk %}Update Schedule{% else %}Save Schedule{% endif %}
+            </button>
+            <a href="{% url 'exam_list' %}" class="btn btn-secondary">Back to Exam Details</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,258 @@
+{% extends 'index_header.html' %}
+{% block content %}
+<style>
+  html, body {
+    height: 100%;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  .card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 123, 255, 0.13);
+    background: #ffffffee;
+    margin-left: 200px;
+    margin-right: 200px;
+  }
+  .card-header {
+    background-color: rgb(221, 92, 118);
+    color: white;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 1.1rem;
+  }
+  .card-body {
+    padding: 1.2rem 1.2rem 0.7rem 1.2rem;
+  }
+  label.form-label {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+    color: #1a1a1a;
+  }
+  input, select, textarea {
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
+    border: 1.2px solid #ced4da;
+    border-radius: 8px;
+    font-size: 0.98rem;
+    background: #fafafa;
+  }
+  textarea {
+    height: auto;
+    min-height: 48px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: rgb(221, 92, 118);
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.18);
+    background: #fff;
+  }
+  .btn-primary {
+    background-color: rgb(221, 92, 118);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.13);
+  }
+  .btn-primary:hover, .btn-primary:focus {
+    background-color: rgb(200, 75, 100);
+    box-shadow: 0 4px 15px rgba(0, 86, 179, 0.18);
+  }
+  .row > [class*='col-'] {
+    margin-bottom: 0.7rem;
+  }
+  .alert {
+    font-weight: 600;
+    font-size: 0.98rem;
+    border-radius: 8px;
+    margin-bottom: 0.7rem;
+    padding: 0.6rem 1rem;
+  }
+  .text-danger {
+    font-size: 0.88rem;
+    margin-top: 0.15rem;
+    color: #dc3545;
+  }
+  @media (max-width: 900px) {
+    .card { margin: 0; }
+  }
+</style>
+
+<div class="container mb-5 mt-5">
+  <div class="row justify-content-center">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">Company Registration</div>
+        <div class="card-body">
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+          <form method="post" novalidate id="companyForm">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-md-6">
+                <label class="form-label">Business Name</label>
+                {{ form3.business_name }}
+                <div class="text-danger" id="error-business_name"></div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Business Category</label>
+                {{ form3.business_category }}
+                <div class="text-danger" id="error-business_category"></div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <label class="form-label">Address</label>
+                {{ form3.address }}
+                <div class="text-danger" id="error-address"></div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Registration ID</label>
+                <input type="text" name="{{ form3.registration_id.name }}" id="id_registration_id"
+                  value="{{ form3.registration_id.value|default_if_none:'' }}"
+                  class="form-control"
+                  placeholder="e.g., U74999KA2020PTC123456">
+                <div class="text-danger" id="error-registration_id"></div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <label class="form-label">Contact Number</label>
+                {{ form3.contactno }}
+                <div class="text-danger" id="error-contactno"></div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">State</label>
+                {{ form3.state }}
+                <div class="text-danger" id="error-state"></div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <label class="form-label">District</label>
+                {{ form3.district }}
+                <div class="text-danger" id="error-district"></div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">City</label>
+                {{ form3.city }}
+                <div class="text-danger" id="error-city"></div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                {{ form2.email }}
+                <div class="text-danger" id="error-email"></div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Password</label>
+                {{ form2.password }}
+                <div class="text-danger" id="error-password"></div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary mt-2">Submit</button>
+              </div>
+            </div>
+          </form>
+
+          <script>
+            document.addEventListener('DOMContentLoaded', function () {
+              const form = document.getElementById('companyForm');
+
+              const validators = {
+                'id_business_name': v => v.trim() !== '',
+                'id_business_category': v => v.trim() !== '',
+                'id_address': v => v.trim() !== '',
+                'id_registration_id': v => /^[LU]{1}\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}$/.test(v.trim()),
+                'id_contactno': v => /^\d{10}$/.test(v.trim()),
+                'id_state': v => v.trim() !== '',
+                'id_district': v => v.trim() !== '',
+                'id_city': v => v.trim() !== '',
+                'id_email': v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim()),
+                'id_password': v => v.trim().length >= 4 && v.trim().length <= 8,
+              };
+
+              const messages = {
+                'id_business_name': 'Business Name is required.',
+                'id_business_category': 'Business Category is required.',
+                'id_address': 'Address is required.',
+                'id_registration_id': 'Enter a valid CIN (e.g., U74999KA2020PTC123456).',
+                'id_contactno': 'Enter a valid 10-digit contact number.',
+                'id_state': 'State is required.',
+                'id_district': 'District is required.',
+                'id_city': 'City is required.',
+                'id_email': 'Enter a valid email address.',
+                'id_password': 'Password must be 4 to 8 characters.',
+              };
+
+              Object.keys(validators).forEach(id => {
+                const input = document.getElementById(id);
+                const error = document.getElementById('error-' + id.replace('id_', ''));
+                if (input) {
+                  const validate = () => {
+                    const val = input.value;
+                    if (!validators[id](val)) {
+                      error.textContent = messages[id];
+                      input.style.borderColor = '#dc3545';
+                    } else {
+                      error.textContent = '';
+                      input.style.borderColor = '#ced4da';
+                    }
+                  };
+                  input.addEventListener('input', validate);
+                  input.addEventListener('blur', validate);
+                }
+              });
+
+              form.addEventListener('submit', function (e) {
+                let isValid = true;
+                Object.keys(validators).forEach(id => {
+                  const input = document.getElementById(id);
+                  const error = document.getElementById('error-' + id.replace('id_', ''));
+                  if (!validators[id](input.value)) {
+                    error.textContent = messages[id];
+                    input.style.borderColor = '#dc3545';
+                    isValid = false;
+                  }
+                });
+                if (!isValid) {
+                  e.preventDefault();
+                }
+              });
+
+              // Restrict contact to numbers only
+              const contactField = document.getElementById('id_contactno');
+              if (contactField) {
+                contactField.setAttribute('maxlength', '10');
+                contactField.setAttribute('oninput', 'this.value=this.value.replace(/[^0-9]/g,"")');
+              }
+            });
+          </script>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

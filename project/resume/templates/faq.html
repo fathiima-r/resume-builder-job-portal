@@ -1,0 +1,116 @@
+{% extends 'index_header.html' %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #fdfdfd;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .faq-container {
+        max-width: 900px;
+        margin: 50px auto;
+        padding: 40px;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .faq-title {
+        text-align: center;
+        font-size: 32px;
+        color: #fb246a;
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+
+    .faq-item {
+        margin-bottom: 24px;
+    }
+
+    .faq-question {
+        font-weight: 600;
+        font-size: 18px;
+        color: #2c3e50;
+        margin-bottom: 6px;
+    }
+
+    .faq-answer {
+        font-size: 16px;
+        color: #555;
+        line-height: 1.6;
+        padding-left: 8px;
+    }
+
+    @media (max-width: 768px) {
+        .faq-container {
+            padding: 24px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="faq-container">
+        <div class="faq-title">Help / Frequently Asked Questions</div>
+
+        <div class="faq-item">
+            <div class="faq-question">What is the advantage of this website over others?</div>
+            <div class="faq-answer">This platform combines AI-powered resume building, job matching, expert sessions, and company-candidate tracking all in one place. It saves time and improves the chances of hiring the right fit.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">How do I create a resume on this platform?</div>
+            <div class="faq-answer">Log in as a candidate, go to the "Build Resume" section, enter your details, and a professional resume is auto-generated for you.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">How do I apply for jobs?</div>
+            <div class="faq-answer">After logging in, browse jobs under the "Vacancy" and click "Apply" on the jobs you're interested in.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Can I edit my profile later?</div>
+            <div class="faq-answer">Yes. Use the "Edit Profile" option in your dashboard to update your information anytime.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">How do I book a session with an expert?</div>
+            <div class="faq-answer">Go to the "Experts" section, view available slots, and book a session based on your availability.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Is the resume format ATS-friendly?</div>
+            <div class="faq-answer">Yes. The generated resumes follow best practices for ATS (Applicant Tracking System) compatibility, improving your chances of getting shortlisted.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Can companies track candidate applications?</div>
+            <div class="faq-answer">Yes. Companies have dashboards to view applicants, update interview status, and manage job postings effectively.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Is this platform free to use?</div>
+            <div class="faq-answer">Yes, most core features like resume creation, job search, and expert session booking are free for users.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">What if I forget my password?</div>
+            <div class="faq-answer">Click on "Forgot Password" on the login page and follow the instructions to reset it via email.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">How can a company post a vacancy?</div>
+            <div class="faq-answer">Log in as a company, then go to the "Post Job" section to fill out the job details. The job will be listed in the portal after submission.</div>
+        </div>
+
+        <hr class="my-4">
+
+        <p style="text-align:center; font-size: 16px; color: #333;">
+            Still have questions? Feel free to <a href="{% url 'contactus' %}" style="color:#fb246a; font-weight: 500;">Contact Us</a> or email us at
+            <a href="mailto:support@eresumehub.com" style="color:#fb246a; font-weight: 500;">support@eresumehub.com</a>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'company_header.html' %}
+{% block content %}
+<style>
+  .card {
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    background: #fff;
+    padding: 32px;
+  }
+
+  .section-header {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .section-header span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-view {
+    background-color: #e0e7ff;
+    color: #1e40af;
+    font-weight: 500;
+    padding: 8px 16px;
+    border: 1px solid #1e40af;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s ease;
+  }
+
+  .btn-view:hover {
+    background-color: #1e40af;
+    color: #fff;
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: #374151;
+  }
+
+  .btn-primary {
+    background-color: #2563eb;
+    border: none;
+    padding: 10px 20px;
+    font-weight: 500;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+
+  .btn-primary:hover {
+    background-color: #1e40af;
+  }
+
+  .alert {
+    font-size: 14px;
+  }
+
+  @media (max-width: 576px) {
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<div class="container mt-5 mb-5">
+  <div class="card">
+    <div class="section-header">
+      <span>📅 Schedule Video Interview for <strong>{{ apply.loginid.candidate.name }}</strong></span>
+      <a href="{% url 'interviewlist' %}" class="btn-view">📋 View Scheduled Interviews</a>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    {% if interview %}
+      <div class="alert alert-info">
+        ✅ Interview already scheduled on <strong>{{ interview.interview_date }}</strong> at <strong>{{ interview.interview_time }}</strong>.<br>
+        <strong>Description:</strong> {{ interview.interview_descr }}
+      </div>
+    {% else %}
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="interview_date" class="form-label">Interview Date</label>
+          {{ form.interview_date }}
+        </div>
+        <div class="mb-3">
+          <label for="interview_time" class="form-label">Interview Time</label>
+          {{ form.interview_time }}
+        </div>
+        <div class="mb-3">
+          <label for="interview_descr" class="form-label">Description</label>
+          {{ form.interview_descr }}
+        </div>
+        <button type="submit" class="btn btn-primary">📤 Schedule Interview</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

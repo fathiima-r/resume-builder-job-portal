@@ -1,0 +1,158 @@
+{% extends 'user_header.html' %}
+{% block content %}
+<style>
+  body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  .container {
+    max-width: 1500px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  h2 {
+    font-weight: 700;
+    color: #344055;
+  }
+  .table thead th {
+    background: linear-gradient(to right, rgba(62, 187, 225, 0.86), rgba(62, 187, 225, 0.86));
+    color: white;
+    text-align: center;
+    border: 1px solid #dee2e6;
+  }
+  .table td, .table th {
+    vertical-align: middle;
+    text-align: center;
+  }
+  table.table tbody tr {
+    background-color: transparent;
+    transition: background-color 0.2s ease-in-out,
+                transform 0.2s ease-in-out,
+                box-shadow 0.2s ease-in-out;
+  }
+  table.table tbody tr:hover {
+    background-color: #e9ecef !important;
+    color: #212529 !important;
+    transform: scale(1.003);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  }
+  .btn-resume {
+    background: linear-gradient(to right, rgba(36, 140, 128, 0.87), rgba(36, 140, 128, 0.87));
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(20, 184, 166, 0.2);
+    transition: all 0.3s ease-in-out;
+    display: inline-block;
+  }
+  .btn-resume:hover {
+    background: linear-gradient(to right, #0d9488, #115e59);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(13, 148, 136, 0.3);
+  }
+  .btn-danger {
+    border-radius: 10px;
+  }
+  .btn-exam {
+    background: linear-gradient(to right, rgb(231, 23, 95), rgb(231, 23, 95));
+    border: none;
+    color: white;
+    border-radius: 20px;
+    transition: all 0.3s ease-in-out;
+  }
+  .btn-exam:hover:enabled {
+    background: linear-gradient(to right, #6d28d9, #5b21b6);
+    transform: translateY(-1px);
+  }
+  .btn-exam:disabled {
+    background-color: #ccc !important;
+    color: #666 !important;
+    border: none;
+  }
+  .badge {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 15px;
+  }
+  .badge.bg-success { background-color: #28a745; }
+  .badge.bg-danger  { background-color: #dc3545; }
+  .badge.bg-secondary { background-color: rgb(161, 168, 174); }
+  @media (max-width: 768px) {
+    .table-responsive { overflow-x: auto; }
+    h2 { font-size: 1.5rem; }
+  }
+</style>
+
+<div class="container mt-5 mb-5">
+  <h2 class="text-center mb-4">📄 Applied Jobs</h2>
+  <div class="card shadow-sm">
+    <div class="card-body table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead>
+          <tr>
+            <th>Job Name</th>
+            <th>Company Name</th>
+            <th>Candidate Name</th>
+            <th>Contact No</th>
+            <th>Email</th>
+            <th>Resume</th>
+            <th>Actions</th>
+            <th>Status</th>
+            <th>Exam</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if applies %}
+            {% for application in applies %}
+              <tr>
+                <td>{{ application.vacancyid.job_name }}</td>
+                <td>{{ application.vacancyid.loginid.company.business_name }}</td>
+                <td>{{ candidate.name }}</td>
+                <td>{{ candidate.contactno }}</td>
+                <td>{{ candidate.loginid.email }}</td>
+                <td>
+                  {% if application.resume %}
+                    <a href="{{ application.resume.url }}" target="_blank" class="btn-resume">📄 View Resume</a>
+                  {% else %}
+                    <span class="text-muted">No Resume</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <a href="{% url 'applydelete' application.id %}" class="btn btn-danger btn-sm"
+                     onclick="return confirm('Are you sure you want to delete this application?');">
+                    Delete
+                  </a>
+                </td>
+                <td>
+                  {% if application.status == 1 %}
+                    <span class="badge bg-success">Accepted</span>
+                  {% elif application.status == 2 %}
+                    <span class="badge bg-danger">Rejected</span>
+                  {% else %}
+                    <span class="badge bg-secondary">Pending</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if application.status == 2 %}
+                    <button class="btn btn-exam btn-sm" disabled>Exam Details</button>
+                  {% else %}
+                    <!-- ✅ CORRECTED BUTTON BELOW -->
+                    <a href="{% url 'exam_details' application.vacancyid.id %}" class="btn btn-exam btn-sm">Exam Details</a>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="9" class="text-center text-muted">No jobs applied yet.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

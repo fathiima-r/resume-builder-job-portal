@@ -1,0 +1,108 @@
+{% extends 'expert_header.html' %}
+{% block content %}
+<style>
+    .finished-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    h2 {
+        font-weight: 700;
+        color: #1e3a8a;
+    }
+
+    .table th {
+        background-color: #e2e8f0;
+        color: #1e293b;
+        font-weight: 600;
+    }
+
+    .badge.bg-success {
+        background-color: #22c55e !important;
+    }
+
+    .badge.bg-secondary {
+        background-color: #6b7280 !important;
+    }
+
+    .btn-back {
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 10px 20px;
+        font-weight: 500;
+        transition: background 0.3s ease;
+    }
+
+    .btn-back:hover {
+        background-color: #1e40af;
+        color: white;
+    }
+
+    .alert-info {
+        background-color: #e0f7fa;
+        color: #0369a1;
+        border: 1px solid #bae6fd;
+    }
+
+    .top-right-btn {
+        text-align: right;
+        margin-top: -10px;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="finished-container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-center w-100 mb-0">Finished & Expired Slots</h2>
+    </div>
+
+    <div class="top-right-btn">
+        <a href="{% url 'expert_bookings' %}" class="btn-back">
+            <i class="fas fa-arrow-left me-1"></i> Back to Booked Sessions
+        </a>
+    </div>
+
+    {% if combined_entries %}
+    <table class="table table-bordered table-striped text-center align-middle">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Type</th>
+                <th>Candidate Name</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in combined_entries %}
+            <tr>
+                <td>{{ entry.date }}</td>
+                <td>{{ entry.start_time }}</td>
+                <td>{{ entry.end_time }}</td>
+                <td>
+                    {% if entry.type == 'booking' %}
+                        <span class="badge bg-success">Finished Meeting</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Expired Slot</span>
+                    {% endif %}
+                </td>
+                <td>{{ entry.name }}</td>
+                <td>{{ entry.email }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-info text-center mt-4">
+        No finished meetings or expired slots available.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

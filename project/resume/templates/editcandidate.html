@@ -1,0 +1,313 @@
+{% extends 'user_header.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(to right, #f6f6f8, #ffffff);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-wrapper {
+        max-width: 800px;
+        margin: 40px auto;
+        background: white;
+        padding: 32px;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 24px;
+        color: #2c3e50;
+    }
+
+    label {
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 6px;
+        display: inline-block;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 10px 14px;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        margin-bottom: 4px;
+    }
+
+    .row {
+        display: flex;
+        margin-bottom: 16px;
+    }
+
+    .col-half {
+        flex: 1;
+        padding-right: 10px;
+    }
+
+    .alert {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+
+    .btn-group {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 24px;
+    }
+
+    .btn-custom {
+        padding: 20px 28px;
+        font-weight: 600;
+        border-radius: 8px;
+        width: 48%;
+        transition: 0.3s;
+    }
+
+    .btn-blue {
+        background-color: #007bff;
+        color: white;
+        border: none;
+    }
+
+    .btn-blue:hover {
+        background-color: #0069d9;
+    }
+
+    .btn-grey {
+        background-color: #6c757d;
+        color: white;
+        border: none;
+    }
+
+    .btn-grey:hover {
+        background-color: #5a6268;
+    }
+
+    .custom-dropdown {
+        position: relative;
+        margin-bottom: 4px;
+    }
+
+    .custom-dropdown-toggle {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background-color: #fff;
+        cursor: pointer;
+    }
+
+    .custom-dropdown-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        position: absolute;
+        width: 100%;
+        display: none;
+        background: white;
+        z-index: 999;
+    }
+
+    .custom-dropdown-menu li {
+        padding: 10px 14px;
+        cursor: pointer;
+    }
+
+    .custom-dropdown-menu li:hover {
+        background-color: #f0f0f0;
+    }
+
+    .error-msg {
+        color: red;
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+        display: none;
+    }
+
+    .readonly-email {
+        padding: 10px 14px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+        color: #555;
+        margin-bottom: 16px;
+    }
+</style>
+
+<div class="container">
+    <div class="form-wrapper">
+        <h2>Edit Your Details</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" id="editForm" novalidate>
+            {% csrf_token %}
+
+            <label for="id_name">{{ candidate_form.name.label }}</label>
+            {{ candidate_form.name }}
+            <div id="nameError" class="error-msg">Name can only contain letters, spaces, and dots.</div>
+
+            <label>{{ candidate_form.gender.label }}</label>
+            <div class="custom-dropdown">
+                <div class="custom-dropdown-toggle">Select Gender</div>
+                <ul class="custom-dropdown-menu">
+                    <li data-value="male">Male</li>
+                    <li data-value="female">Female</li>
+                    <li data-value="others">Others</li>
+                </ul>
+                <input type="hidden" name="gender" id="id_gender" value="{{ candidate_form.gender.value }}">
+            </div>
+            <div id="genderError" class="error-msg">Please select a gender.</div>
+
+            <div class="row">
+                <div class="col-half">
+                    <label for="id_dob">{{ candidate_form.dob.label }}</label>
+                    {{ candidate_form.dob }}
+                </div>
+                <div class="col-half">
+                    <label for="id_age">Age</label>
+                    <input type="text" id="id_age" name="age" value="{{ candidate_form.instance.age }}" readonly>
+                </div>
+            </div>
+
+            <label for="id_qualification">{{ candidate_form.qualification.label }}</label>
+            {{ candidate_form.qualification }}
+
+            <label for="id_contactno">{{ candidate_form.contactno.label }}</label>
+            {{ candidate_form.contactno }}
+            <div id="contactError" class="error-msg">Enter a valid 10-digit mobile number.</div>
+
+            <label>Email</label>
+            <div class="readonly-email">{{ email }}</div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn btn-custom btn-blue">Save Changes</button>
+                <a href="{% url 'candidatepage' %}" class="btn btn-custom btn-grey">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.querySelector('#editForm');
+    const dobField = document.querySelector('#id_dob');
+    const ageField = document.querySelector('#id_age');
+    const nameField = document.querySelector('#id_name');
+    const contactField = document.querySelector('#id_contactno');
+    const genderInput = document.querySelector('#id_gender');
+    const genderToggle = document.querySelector('.custom-dropdown-toggle');
+    const genderMenu = document.querySelector('.custom-dropdown-menu');
+
+    const nameError = document.querySelector('#nameError');
+    const contactError = document.querySelector('#contactError');
+    const genderError = document.querySelector('#genderError');
+
+    function calculateAge(dob) {
+        const birthDate = new Date(dob);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const m = today.getMonth() - birthDate.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        return age;
+    }
+
+    if (dobField && ageField) {
+        dobField.addEventListener('change', function () {
+            ageField.value = calculateAge(this.value);
+        });
+        if (dobField.value) {
+            ageField.value = calculateAge(dobField.value);
+        }
+    }
+
+    if (genderToggle && genderMenu && genderInput) {
+        genderToggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            genderMenu.style.display = genderMenu.style.display === 'block' ? 'none' : 'block';
+        });
+
+        genderMenu.querySelectorAll('li').forEach(function (item) {
+            item.addEventListener('click', function () {
+                genderToggle.textContent = this.textContent;
+                genderInput.value = this.dataset.value;
+                genderError.style.display = 'none';
+                genderMenu.style.display = 'none';
+            });
+        });
+
+        if (genderInput.value) {
+            genderToggle.textContent = genderInput.value.charAt(0).toUpperCase() + genderInput.value.slice(1);
+        }
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.custom-dropdown')) {
+                genderMenu.style.display = 'none';
+            }
+        });
+    }
+
+    nameField.addEventListener('input', function () {
+        if (!/^[A-Za-z. ]{1,50}$/.test(this.value.trim())) {
+            nameField.style.borderColor = 'red';
+            nameError.style.display = 'block';
+        } else {
+            nameField.style.borderColor = '#ccc';
+            nameError.style.display = 'none';
+        }
+    });
+
+    contactField.addEventListener('input', function () {
+        if (!/^\d{10}$/.test(this.value.trim())) {
+            contactField.style.borderColor = 'red';
+            contactError.style.display = 'block';
+        } else {
+            contactField.style.borderColor = '#ccc';
+            contactError.style.display = 'none';
+        }
+    });
+
+    form.addEventListener('submit', function (e) {
+        let valid = true;
+
+        if (!/^[A-Za-z. ]{1,50}$/.test(nameField.value.trim())) {
+            nameField.style.borderColor = 'red';
+            nameError.style.display = 'block';
+            valid = false;
+        }
+
+        if (!/^\d{10}$/.test(contactField.value.trim())) {
+            contactField.style.borderColor = 'red';
+            contactError.style.display = 'block';
+            valid = false;
+        }
+
+        if (!genderInput.value) {
+            genderError.style.display = 'block';
+            valid = false;
+        }
+
+        if (!valid) e.preventDefault();
+    });
+});
+</script>
+
+{% endblock %}

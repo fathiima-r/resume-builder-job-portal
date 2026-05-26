@@ -1,0 +1,209 @@
+{% extends 'company_header.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(to right, #f6f6f8, #ffffff);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-wrapper {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #2c3e50;
+    }
+
+    form p {
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="url"],
+    input[type="number"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 10px 14px;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-sizing: border-box;
+        transition: border 0.3s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0,123,255,0.2);
+    }
+
+    .text-danger {
+        color: #dc3545;
+        font-size: 0.875rem;
+        position: absolute;
+        bottom: -18px;
+        left: 2px;
+    }
+
+    .alert {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+
+    .button-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+    }
+
+    .btn-custom {
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        width: 50%;
+    }
+
+    .btn-blue {
+        background-color: #007bff;
+        color: white;
+        border: none;
+    }
+
+    .btn-blue:hover {
+        background-color: #0069d9;
+    }
+
+    .btn-grey {
+        background-color: #6c757d;
+        color: white;
+        border: none;
+    }
+
+    .btn-grey:hover {
+        background-color: #5a6268;
+    }
+</style>
+
+<div class="container mb-4 mt-4">
+    <div class="form-wrapper">
+        <h2>Edit Company Details</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" id="companyEditForm" novalidate>
+            {% csrf_token %}
+            {{ company_form.as_p }}
+            {{ login_form.email.as_hidden }}
+            <p>
+                <label for="id_email">Email (readonly)</label>
+                <input type="email" id="id_email" value="{{ login_form.email.value }}" readonly>
+            </p>
+            {{ login_form.password.as_p }}
+
+            <div class="button-row">
+                <button type="submit" class="btn btn-custom btn-blue">Save</button>
+                <a href="{% url 'companypage' %}" class="btn btn-custom btn-grey">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('companyEditForm');
+        const inputs = form.querySelectorAll('input:not([readonly]), select, textarea');
+
+        const validators = {
+            'email': v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim()),
+            'password': v => v.trim().length >= 4 && v.trim().length <= 8,
+            'contactno': v => /^\d{10}$/.test(v.trim()),
+            'registration_id': v => /^[LU]{1}\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}$/.test(v.trim()),
+        };
+
+        const messages = {
+            'email': 'Enter a valid email address.',
+            'password': 'Password must be between 4 and 8 characters.',
+            'contactno': 'Enter a valid 10-digit contact number.',
+            'registration_id': 'Enter valid CIN (e.g., U74999KA2020PTC123456).'
+        };
+
+        inputs.forEach(input => {
+            const id = input.id;
+            const fieldName = id.replace('id_', '');
+            const feedback = document.createElement('div');
+            feedback.classList.add('text-danger');
+            feedback.id = 'error-' + id;
+            input.parentNode.appendChild(feedback);
+
+            input.addEventListener('input', () => {
+                const value = input.value;
+                if (validators[fieldName]) {
+                    if (!validators[fieldName](value)) {
+                        feedback.textContent = messages[fieldName];
+                        input.style.borderColor = '#dc3545';
+                    } else {
+                        feedback.textContent = '';
+                        input.style.borderColor = '#ccc';
+                    }
+                } else {
+                    feedback.textContent = value.trim() === '' ? 'This field is required.' : '';
+                    input.style.borderColor = value.trim() === '' ? '#dc3545' : '#ccc';
+                }
+            });
+        });
+
+        form.addEventListener('submit', function (e) {
+            let valid = true;
+            inputs.forEach(input => {
+                const id = input.id;
+                const fieldName = id.replace('id_', '');
+                const value = input.value;
+                const error = document.getElementById('error-' + id);
+
+                if (validators[fieldName]) {
+                    if (!validators[fieldName](value)) {
+                        error.textContent = messages[fieldName];
+                        input.style.borderColor = '#dc3545';
+                        valid = false;
+                    }
+                } else if (value.trim() === '') {
+                    error.textContent = 'This field is required.';
+                    input.style.borderColor = '#dc3545';
+                    valid = false;
+                }
+            });
+
+            if (!valid) e.preventDefault();
+        });
+
+        // Allow only digits for contact number
+        const contactField = document.getElementById('id_contactno');
+        if (contactField) {
+            contactField.setAttribute('maxlength', '10');
+            contactField.setAttribute('oninput', 'this.value=this.value.replace(/[^0-9]/g,"")');
+        }
+    });
+</script>
+
+{% endblock %}

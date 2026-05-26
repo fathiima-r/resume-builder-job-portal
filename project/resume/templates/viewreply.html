@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>View Reply</title>
+    <link href="{% static 'user/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center">Reply to Your Complaint</h2>
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5><strong>Subject:</strong> {{ complaint.subject }}</h5>
+                <p><strong>Complaint:</strong> {{ complaint.complaint }}</p>
+                <hr>
+                <h5><strong>Reply:</strong></h5>
+                {% if complaint.reply %}
+                    <p>{{ complaint.reply }}</p>
+                {% else %}
+                    <p class="text-muted">No reply yet.</p>
+                {% endif %}
+            </div>
+        </div>
+        <a href="{% url 'viewcomplaints' %}" class="btn btn-primary d-block mx-auto mt-4">Back</a>
+    </div>
+</body>
+</html>

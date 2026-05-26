@@ -1,0 +1,41 @@
+{% extends 'user_header.html' %}
+{% block content %}
+
+<div class="container mt-5 mb-5">
+    <h2 class="text-center mb-4">🎥 Interview Schedule</h2>
+    <div class="card shadow-sm p-4">
+
+        {% if message %}
+            <div class="alert alert-warning text-center">
+                {{ message }}
+            </div>
+        {% else %}
+            <table class="table table-bordered table-striped">
+                <tr>
+                    <th>Company</th>
+                    <td>{{ interview.company.company_name }}</td>
+                </tr>
+                <tr>
+                    <th>Date</th>
+                    <td>{{ interview.date }}</td>
+                </tr>
+                <tr>
+                    <th>Time</th>
+                    <td>{{ interview.time }}</td>
+                </tr>
+                <tr>
+                    <th>Meeting Link</th>
+                    <td>
+                        {% if interview.meeting_link %}
+                            <a href="{{ interview.meeting_link }}" class="btn btn-primary" target="_blank">Join Interview</a>
+                        {% else %}
+                            Not available
+                        {% endif %}
+                    </td>
+                </tr>
+            </table>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

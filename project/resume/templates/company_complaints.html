@@ -1,0 +1,103 @@
+{% extends 'company_header.html' %}
+{% block content %}
+<style>
+  .complaint-card {
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    padding: 40px;
+    margin-top: 30px;
+    margin-bottom: 60px;
+  }
+
+  .complaint-heading {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 600;
+    color: #1e3a8a;
+    margin-bottom: 30px;
+  }
+
+  .form-label {
+    font-weight: 500;
+    color: #374151;
+  }
+
+  .form-control {
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    border: 1px solid #d1d5db;
+  }
+
+  .btn-primary {
+    background-color: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 22px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .btn-primary:hover {
+    background-color: #1d4ed8;
+  }
+
+  .btn-outline-secondary {
+    padding: 22px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    transition: 0.3s ease;
+  }
+
+  .btn-outline-secondary:hover {
+    background-color: #e5e7eb;
+  }
+
+  .alert {
+    font-size: 14px;
+  }
+
+  @media (max-width: 768px) {
+    .complaint-card {
+      padding: 25px;
+    }
+
+    .btn {
+      font-size: 13px;
+      padding: 10px 16px;
+    }
+  }
+</style>
+
+<div class="container">
+  <div class="complaint-card">
+    <h2 class="complaint-heading">Submit Complaint to Admin</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="subject" class="form-label">Subject</label>
+        <input type="text" name="subject" class="form-control" placeholder="Enter subject" required>
+      </div>
+      <div class="mb-3">
+        <label for="complaint" class="form-label">Complaint</label>
+        <textarea name="complaint" class="form-control" rows="4" placeholder="Write your complaint..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Submit Complaint</button>
+    </form>
+
+    <div class="text-end mt-4">
+      <a href="{% url 'company_view_complaints' %}" class="btn btn-outline-secondary">View My Complaints</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ resume.full_name }} - Resume</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 860px;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.5;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        h2 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        h3 {
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        p, li {
+            font-size: 14px;
+        }
+        .contact-info {
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .contact-info a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .experience-header, .education-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .sub-info {
+            font-size: 12px;
+            color: #777;
+            font-weight: normal;
+        }
+        ul.skills {
+            columns: 2;
+            margin-top: 10px;
+            padding-left: 18px;
+        }
+        .project-tech {
+            font-size: 12px;
+            margin: 3px 0;
+        }
+        .project-description {
+            font-size: 12px;
+            color: #555;
+            padding-left: 18px;
+            margin-top: 5px;
+        }
+        .cert-list {
+            list-style: none; /* disable default bullet */
+            padding-left: 0;
+        }
+
+        .cert-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            padding-left: 20px; /* space for the bullet */
+            margin-bottom: 6px;
+        }
+
+        .cert-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #333;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div style="text-align: center; margin-top:0;">
+        <h2>{{ resume.full_name }}</h2>
+        <hr style="border: 2px solid #000; margin: 10px 0 5px 0;">
+        <hr style="margin: 0 0 20px 0;">
+    </div>
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+        <a href="mailto:{{ resume.email }}">{{ resume.email }}</a> |
+        {{ resume.phone }} |
+        {{ resume.address }}
+        {% if resume.linkedin %}| <a href="{{ resume.linkedin }}">LinkedIn</a>{% endif %}
+        {% if resume.github %}| <a href="{{ resume.github }}">GitHub</a>{% endif %}
+        {% if resume.portfolio %}| <a href="{{ resume.portfolio }}">Portfolio</a>{% endif %}
+    </div>
+
+    <!-- Professional Summary -->
+    <h3>Professional Summary</h3>
+    <p>{{ resume.professional_summary }}</p>
+
+    <!-- Skills -->
+    <h3>Skills</h3>
+    <ul class="skills">
+        {% for skill in resume.skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Work Experience -->
+    <h3>Work Experience</h3>
+    {% for experience in work_experiences %}
+        <div class="section">
+            <div class="experience-header">
+                <span>{{ experience.job_title }} | {{ experience.company }}</span>
+                <span class="sub-info">{{ experience.start_date }} - {% if experience.end_date %}{{ experience.end_date }}{% else %}Present{% endif %}</span>
+            </div>
+            <p>{{ experience.description }}</p>
+        </div>
+    {% endfor %}
+
+    <!-- Projects -->
+    {% if projects %}
+    <h3>Projects</h3>
+    {% for project in projects %}
+        <div class="section">
+            <strong style="font-size: 16px;">{{ project.title }}</strong><br>
+            <p class="project-tech"><strong>Technologies Used:</strong> {{ project.technologies_used|join:", " }}</p>
+            {% if project.description %}
+            <ul class="project-description">
+                {% for point in project.description.splitlines %}
+                    {% if point %}
+                        <li>{{ point }}</li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+            {% endif %}
+            {% if project.project_link %}
+            <a href="{{ project.project_link }}" style="font-size: 13px; color: #000;">View Project</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+    {% endif %}
+
+    <!-- Education -->
+    <h3>Education</h3>
+    {% for education in educations %}
+        <div class="section">
+            <div class="education-header">
+                <span>{{ education.degree }}</span>
+                <span class="sub-info">{{ education.start_year }} - {% if education.end_year %}{{ education.end_year }}{% else %}Present{% endif %}</span>
+            </div>
+            <p style="color: #555;">{{ education.institution }}</p>
+        </div>
+    {% endfor %}
+
+    <!-- Certifications -->
+    {% if certifications %}
+    <h3>Certifications</h3>
+    <ul class="cert-list">
+        {% for cert in certifications %}
+            <li>
+                <span>{{ cert.name }} - {{ cert.issuing_organization }}</span>
+                <span style="color: #777;">{{ cert.issue_date }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <!-- Languages -->
+    {% if languages %}
+    <h3>Languages</h3>
+    <ul>
+        {% for lang in languages %}
+            <li>{{ lang.name }} – {{ lang.proficiency }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+</body>
+</html>

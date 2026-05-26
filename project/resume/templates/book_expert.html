@@ -1,0 +1,135 @@
+{% extends 'user_header.html' %}
+{% block content %}
+
+<style>
+  h2.card-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1d4ed8;
+  }
+
+  .card {
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    margin-top: 40px;
+    margin-bottom: 40px;
+    padding: 25px;
+  }
+
+  .table th, .table td {
+    text-align: center;
+    vertical-align: middle;
+    font-size: 15px;
+  }
+
+  .btn-confirm {
+    background: linear-gradient(to right,rgb(248, 5, 58),rgb(248, 5, 58));
+    color: white;
+    font-weight: 500;
+    padding: 18px 24px;
+    font-size: 14px;
+    border: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-confirm:hover {
+    background: linear-gradient(to right,rgb(248, 5, 58),rgb(248, 5, 58));
+    transform: translateY(-1px);
+  }
+
+  .btn-bookings {
+    background: linear-gradient(to right,#2563eb, #2563eb);
+    color: white;
+    font-weight: 500;
+    border: none;
+    padding: 18px 25px;
+    font-size: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    transition: background 0.3s ease;
+    display: inline-block;
+  }
+
+  .btn-bookings:hover {
+    background: linear-gradient(to right, #1d4ed8, #1e40af);
+    transform: translateY(-1px);
+  }
+
+  .alert-info, .alert-warning {
+    font-size: 15px;
+  }
+
+  @media (max-width: 768px) {
+    .card {
+      padding: 20px;
+    }
+
+    .btn-confirm,
+    .btn-bookings {
+      font-size: 14px;
+      padding: 8px 14px;
+    }
+  }
+</style>
+
+<div class="container py-5">
+  <div class="card shadow-lg">
+    <div class="card-body">
+      <h2 class="card-title mb-4">
+        📅 Book a Session with {{ expert.get_full_name|default:expert.name }}
+      </h2>
+
+      {% if messages %}
+        <div class="alert alert-info">
+          <ul class="mb-0">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if slots %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th>Date</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for slot in slots %}
+              <tr>
+                <td>{{ slot.date }}</td>
+                <td>{{ slot.start_time }}</td>
+                <td>{{ slot.end_time }}</td>
+                <td>
+                  <form method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="slot_id" value="{{ slot.id }}">
+                    <button type="submit" class="btn btn-confirm">
+                      <i class="bi bi-calendar-check"></i> Confirm
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-warning mt-3">⚠️ No available slots for this expert.</div>
+      {% endif %}
+
+      <a href="{% url 'my_bookings' %}" class="btn btn-bookings">
+        <i class="bi bi-calendar"></i> View My Bookings
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

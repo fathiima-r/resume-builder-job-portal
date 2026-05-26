@@ -1,0 +1,170 @@
+{% extends 'company_header.html' %}
+{% block content %}
+<style>
+  .card {
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    background: #ffffff;
+    margin: 40px auto;
+    max-width: 98%;
+  }
+
+  .section-title {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    background: linear-gradient(to right, #4f46e5, #3b82f6);
+    color: #fff;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  }
+
+  table {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+  }
+
+  th, td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  thead th {
+    background-color: #f3f4f6;
+    color: #1f2937;
+    font-weight: 600;
+  }
+
+  tbody tr:hover {
+    background-color: #f0f9ff;
+    transition: all 0.2s ease;
+  }
+
+  .badge {
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+
+  .btn-sm {
+    font-size: 13px;
+    padding: 15px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .text-muted {
+    font-size: 13px;
+    color: #6b7280;
+  }
+
+  .gap-2 {
+    gap: 10px !important;
+  }
+
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 22px;
+    }
+
+    th, td {
+      font-size: 12px;
+      padding: 10px;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+    }
+  }
+</style>
+
+<div class="container mt-5 mb-5">
+  <div class="card">
+    <h2 class="section-title">📊 Exam Results for "{{ vacancy.job_name }}"</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% if applicants %}
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Marks</th>
+              <th>Exam Result</th>
+              <th>Interview Decision</th>
+              <th>Schedule Interview</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for applicant in applicants %}
+            <tr>
+              <td>{{ applicant.loginid.candidate.name }}</td>
+              <td>{{ applicant.loginid.email }}</td>
+              <td>{{ applicant.exam_score }} / {{ applicant.interviewquestion_set.count }}</td>
+              <td>
+                {% if applicant.exam_score %}
+                  {% if applicant.exam_score >= 5 %}
+                    <span class="badge bg-success">Passed</span>
+                  {% else %}
+                    <span class="badge bg-danger">Failed</span>
+                  {% endif %}
+                {% else %}
+                  <span class="badge bg-warning text-dark">Not Evaluated</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if applicant.exam_selection_status == 0 %}
+                  <div class="d-flex justify-content-center gap-2 flex-wrap">
+                    <form method="post" action="{% url 'mark_selected' applicant.id %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-success btn-sm">✅ Select</button>
+                    </form>
+                    <form method="post" action="{% url 'mark_rejected' applicant.id %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-danger btn-sm">❌ Reject</button>
+                    </form>
+                  </div>
+                {% elif applicant.exam_selection_status == 1 %}
+                  <span class="badge bg-success">Selected</span>
+                {% elif applicant.exam_selection_status == 2 %}
+                  <span class="badge bg-danger">Rejected</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if applicant.exam_selection_status == 1 %}
+                  <a href="{% url 'schedule_interview' applicant.id %}" class="btn btn-primary btn-sm">
+                    📅 Schedule
+                  </a>
+                {% else %}
+                  <span class="text-muted">Not Applicable</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted text-center mt-3">🚫 No applicants have attended the exam yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "admin_header.html" %}
+{% block content %}
+
+<style>
+  .read-more {
+    color: #007bff;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    display: inline-block;
+    margin-top: 5px;
+  }
+</style>
+
+<div class="container-fluid mt-4">
+  <h2 class="mb-4">Vacancies Added by Companies</h2>
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark text-center">
+      <tr>
+        <th>ID</th>
+        <th>Job Name</th>
+        <th>Company Name</th>
+        <th>Job Category</th>
+        <th>Job Description</th>
+        <th>No. of Vacancies</th>
+        <th>Posted On</th>
+        <th>Last Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for vacancy in vacancies %}
+      <tr class="text-center align-middle">
+        <td>{{ vacancy.id }}</td>
+        <td>{{ vacancy.job_name }}</td>
+        <td>{{ vacancy.company_name }}</td>
+        <td>{{ vacancy.job_category }}</td>
+        <td>
+          <div id="desc-{{ vacancy.id }}">
+            {{ vacancy.job_description|truncatechars:100 }}
+            {% if vacancy.job_description|length > 100 %}
+              <span class="read-more" onclick="showFullDesc({{ vacancy.id }}, `{{ vacancy.job_description|linebreaksbr|escapejs }}`)">Read More</span>
+            {% endif %}
+          </div>
+        </td>
+        <td>{{ vacancy.no_of_vacancy }}</td>
+        <td>{{ vacancy.created_at|date:"Y-m-d" }}</td>
+        <td>{{ vacancy.lastdate|date:"Y-m-d" }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="8" class="text-center text-muted">No vacancies found.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script>
+  function showFullDesc(id, fullText) {
+    const container = document.getElementById("desc-" + id);
+    container.innerHTML = fullText;
+  }
+</script>
+
+{% endblock %}

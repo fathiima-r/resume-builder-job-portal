@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheduled Interviews</title>
+    <link href="{% static 'user/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center">Scheduled Interviews</h2>
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+                {% if interviews %}
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Job Name</th>
+                                <th>Candidate Name</th>
+                                <th>Email ID</th>
+                                <th>Interview Date</th>
+                                <th>Interview Time</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                                <th>Interview</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for interview in interviews %}
+                                <tr>
+                                    <td>{{ interview.applyid.vacancyid.job_name }}</td>
+                                    <td>{{ interview.applyid.loginid.candidate.name }}</td>
+                                    <td>{{ interview.applyid.loginid.email }}</td>
+                                    <td>{{ interview.interview_date }}</td>
+                                    <td>{{ interview.interview_time }}</td>
+                                    <td>{{ interview.interview_descr }}</td>
+                                    <td>
+                                        <a href="{% url 'interviewedit' interview.id %}" class="btn btn-warning btn-sm">Edit</a>
+                                    
+                                        <a href="{% url 'interviewdelete' interview.id %}" class="btn btn-danger btn-sm">Delete</a>
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'api' %}" class="btn btn-primary btn-sm">Conduct </a>    
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="text-center text-muted">No interviews scheduled yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

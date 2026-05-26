@@ -1,0 +1,112 @@
+{% extends 'company_header.html' %}
+{% block content %}
+<style>
+    .exam-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .exam-title {
+        color: #1e3a8a;
+        font-size: 26px;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    thead {
+        background-color: #f1f5f9;
+        color: #1e40af;
+    }
+
+    th, td {
+        padding: 14px;
+        border: 1px solid #e2e8f0;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    tbody tr:hover {
+        background-color: #f0f9ff;
+    }
+
+    .btn-edit {
+        background-color: #3b82f6;
+        border: none;
+        color: #fff;
+        padding: 14px 20px;
+        font-size: 14px;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+
+    .btn-edit:hover {
+        background-color: #2563eb;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+        padding: 18px 24px;
+        font-size: 14px;
+        border-radius: 8px;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background-color: #5a6268;
+    }
+
+    .no-exams {
+        font-size: 16px;
+        color: #6b7280;
+        padding: 20px;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <div class="exam-card">
+        <h2 class="exam-title">📚 Scheduled Exams</h2>
+        {% if exams %}
+        <table class="table table-bordered mt-4">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Job Name</th>
+                    <th>Exam Date</th>
+                    <th>Exam Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for exam in exams %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ exam.job.job_name }}</td>
+                    <td>{{ exam.exam_date }}</td>
+                    <td>{{ exam.exam_time }}</td>
+                    <td>
+                        <a href="{% url 'scheduleexam' exam.job.id %}" class="btn btn-edit">Edit</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-center no-exams">No exams scheduled yet.</p>
+        {% endif %}
+        <div class="text-center mt-4">
+            <a href="{% url 'companypage' %}" class="btn btn-secondary">← Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

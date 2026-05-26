@@ -1,0 +1,154 @@
+[
+  {
+    "model": "resume.cv",
+    "pk": 1,
+    "fields": {
+      "user": 13,
+      "full_name": "Alice Johnson",
+      "email": "alice.johnson@example.com",
+      "phone": "1234567890",
+      "address": "123 Main St, Cityville",
+      "linkedin": "https://linkedin.com/in/alicejohnson",
+      "github": "https://github.com/alicejohnson",
+      "portfolio": "https://alice.dev",
+      "professional_summary": "Experienced software engineer with expertise in backend systems.",
+      "skills": ["Python", "Django", "REST", "PostgreSQL"],
+      "certifications": ["AWS Certified Developer"],
+      "languages": ["English", "French"],
+      "date_created": "2024-01-01T12:00:00Z",
+      "date_updated": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "resume.cv",
+    "pk": 2,
+    "fields": {
+      "user": 14,
+      "full_name": "Bob Smith",
+      "email": "bob.smith@example.com",
+      "phone": "9876543210",
+      "address": "456 Side Rd, Townsburg",
+      "linkedin": "https://linkedin.com/in/bsmith",
+      "github": "https://github.com/bsmith",
+      "portfolio": "",
+      "professional_summary": "Frontend developer passionate about clean UI/UX design.",
+      "skills": ["JavaScript", "React", "CSS", "Figma"],
+      "certifications": ["Google UX Design Certificate"],
+      "languages": ["English", "Spanish"],
+      "date_created": "2024-02-01T12:00:00Z",
+      "date_updated": "2024-02-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "resume.workexperience",
+    "pk": 1,
+    "fields": {
+      "resume": 1,
+      "company": "TechCorp",
+      "job_title": "Backend Developer",
+      "start_date": "2021-01-01",
+      "end_date": null,
+      "description": "Developed REST APIs and managed PostgreSQL databases."
+    }
+  },
+  {
+    "model": "resume.workexperience",
+    "pk": 2,
+    "fields": {
+      "resume": 2,
+      "company": "DesignHub",
+      "job_title": "Frontend Engineer",
+      "start_date": "2020-06-01",
+      "end_date": "2023-06-01",
+      "description": "Created responsive interfaces and improved accessibility."
+    }
+  },
+  {
+    "model": "resume.education",
+    "pk": 1,
+    "fields": {
+      "resume": 1,
+      "institution": "University of Code",
+      "degree": "B.Tech in Computer Science",
+      "field_of_study": "Software Engineering",
+      "start_year": 2015,
+      "end_year": 2019
+    }
+  },
+  {
+    "model": "resume.education",
+    "pk": 2,
+    "fields": {
+      "resume": 2,
+      "institution": "Creative Design College",
+      "degree": "BA in Graphic Design",
+      "field_of_study": "User Experience",
+      "start_year": 2016,
+      "end_year": 2020
+    }
+  },
+  {
+    "model": "resume.project",
+    "pk": 1,
+    "fields": {
+      "resume": 1,
+      "title": "Inventory Manager",
+      "description": "A Django-based stock management system.",
+      "technologies_used": ["Django", "Bootstrap"],
+      "project_link": "https://github.com/alicejohnson/inventory-manager"
+    }
+  },
+  {
+    "model": "resume.project",
+    "pk": 2,
+    "fields": {
+      "resume": 2,
+      "title": "Portfolio Website",
+      "description": "Personal portfolio built using React.",
+      "technologies_used": ["React", "Tailwind CSS"],
+      "project_link": "https://bsmith.dev"
+    }
+  },
+  {
+    "model": "resume.certification",
+    "pk": 1,
+    "fields": {
+      "resume": 1,
+      "name": "AWS Certified Developer",
+      "issuing_organization": "Amazon",
+      "issue_date": "2023-05-01",
+      "expiration_date": "2026-05-01",
+      "credential_url": "https://aws.amazon.com/certified/dev"
+    }
+  },
+  {
+    "model": "resume.certification",
+    "pk": 2,
+    "fields": {
+      "resume": 2,
+      "name": "Google UX Design Certificate",
+      "issuing_organization": "Google",
+      "issue_date": "2022-08-15",
+      "expiration_date": null,
+      "credential_url": "https://coursera.org/verify/ux-google"
+    }
+  },
+  {
+    "model": "resume.language",
+    "pk": 1,
+    "fields": {
+      "resume": 1,
+      "name": "English",
+      "proficiency": "Fluent"
+    }
+  },
+  {
+    "model": "resume.language",
+    "pk": 2,
+    "fields": {
+      "resume": 2,
+      "name": "Spanish",
+      "proficiency": "Intermediate"
+    }
+  }
+]

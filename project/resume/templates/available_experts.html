@@ -1,0 +1,103 @@
+{% extends 'user_header.html' %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #f1f5f9;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .page-header {
+        background: linear-gradient(to right,rgb(59, 200, 232),rgb(59, 200, 232));
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .table thead th {
+        background-color: #e0e7ff;
+        color: #1e3a8a;
+        text-align: center;
+    }
+
+    .table td, .table th {
+        vertical-align: middle;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f8fafc;
+        transition: 0.2s;
+        transform: scale(1.01);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .btn-primary {
+        background: linear-gradient(to right,rgb(0, 85, 255),rgb(0, 85, 255));
+        border: none;
+        padding: 18px 24px;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(to right, #0d9488, #0e615a);
+    }
+
+    .card {
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        padding: 25px;
+    }
+
+    @media (max-width: 768px) {
+        .table td, .table th {
+            font-size: 13px;
+        }
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <div class="page-header">
+        <h2>🎓 Experts with Available Slots</h2>
+        <p style="max-width: 600px; margin: 0 auto;">Book an expert for a session tailored to your career needs.</p>
+    </div>
+
+    <div class="card">
+        {% if experts %}
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Field</th>
+                            <th>Email</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for expert in experts %}
+                        <tr>
+                            <td>{{ expert.name }}</td>
+                            <td>{{ expert.field }}</td>
+                            <td>{{ expert.loginid.email }}</td>
+                            <td>
+                                <a href="{% url 'book_expert' expert.id %}" class="btn btn-primary btn-sm">📅 Book Slot</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info text-center">No experts with available slots at the moment.</div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

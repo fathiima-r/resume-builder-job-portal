@@ -1,0 +1,133 @@
+{% extends 'user_header.html' %}
+{% block content %}
+
+<style>
+    .card-container {
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        background-color: #ffffff;
+        padding: 30px;
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    h2 {
+        font-size: 26px;
+        font-weight: 600;
+        text-align: center;
+        color: #1e3a8a;
+        margin-bottom: 30px;
+    }
+
+    .table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+    }
+
+    thead th {
+        background-color: #f1f5f9;
+        color: #1e293b;
+        font-weight: 600;
+        padding: 14px;
+        text-align: center;
+    }
+
+    tbody td {
+        vertical-align: middle;
+        text-align: center;
+        padding: 12px;
+    }
+
+    .btn-sm {
+        font-size: 14px;
+        padding: 15px 20px;
+        border-radius: 6px;
+        font-weight: 500;
+    }
+
+    .btn-warning {
+        background-color: #f59e0b;
+        border: none;
+        color: white;
+    }
+
+    .btn-warning:hover {
+        background-color: #d97706;
+    }
+
+    .btn-danger {
+        background-color: #ef4444;
+        border: none;
+    }
+
+    .btn-danger:hover {
+        background-color: #dc2626;
+    }
+
+    .btn-primary {
+        background-color: #2563eb;
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background-color: #1d4ed8;
+    }
+
+    .text-muted {
+        font-size: 14px;
+        color: #6b7280 !important;
+    }
+
+    @media (max-width: 768px) {
+        .table th, .table td {
+            font-size: 13px;
+        }
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <div class="card-container">
+        <h2>📋 Your Complaints</h2>
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Complaint</th>
+                    <th>Date Submitted</th>
+                    <th>Actions</th>
+                    <th>Reply</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if complaints %}
+                    {% for complaint in complaints %}
+                        <tr>
+                            <td>{{ complaint.subject }}</td>
+                            <td>{{ complaint.complaint }}</td>
+                            <td>{{ complaint.currdate|date:"d M Y" }}</td>
+                            <td>
+                                <a href="{% url 'editcomplaint' complaint.id %}" class="btn btn-warning btn-sm">✏️ Edit</a>
+                                <a href="{% url 'deletecomplaint' complaint.id %}" class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Are you sure you want to delete this complaint?');">🗑️ Delete</a>
+                            </td>
+                            <td>
+                                {% if complaint.reply %}
+                                   <a href="{% url 'viewreply' complaint.id %}" class="btn btn-primary btn-sm">📬 View Reply</a>
+                                {% else %}
+                                    <span class="text-muted">No reply yet</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">📭 No complaints submitted yet.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

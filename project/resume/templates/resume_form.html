@@ -1,0 +1,184 @@
+<html>
+<body>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f6f8;
+        margin: 0;
+        padding: 2rem;
+    }
+
+    form {
+        max-width: 800px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h3 {
+        border-bottom: 2px solid #007BFF;
+        padding-bottom: 5px;
+        margin-top: 2rem;
+        color: #333;
+    }
+
+    form p {
+        margin: 1rem 0;
+    }
+
+    label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 5px;
+        color: #333;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 0.6rem;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 1rem;
+        margin-top: 5px;
+    }
+
+    button[type="submit"] {
+        display: block;
+        width: 100%;
+        padding: 0.75rem;
+        background-color: #007BFF;
+        color: white;
+        font-size: 1rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 6px;
+        margin-top: 2rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+        background-color: #0056b3;
+    }
+
+    .form-group {
+        position: relative;
+        border: 1px solid #ddd;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        background-color: #fdfdfd;
+    }
+
+    .remove-form-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: none;
+        border: none;
+        color: #dc3545;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .remove-form-btn:hover {
+        color: #a71d2a;
+    }
+</style>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <h2>Resume Information</h2>
+    {{ resume_form.as_p }}
+
+    <hr>
+    <h3>Work Experience</h3>
+    <div id="work_formset">
+        {{ work_formset.management_form }}
+        {% for form in work_formset %}
+            <div class="form-group work-form">
+                <button type="button" class="remove-form-btn" onclick="this.parentElement.remove()">❌</button>
+                {{ form.as_p }}
+            </div>
+        {% endfor %}
+    </div>
+    <button type="button" onclick="addForm('work_formset', '{{ work_formset.empty_form.as_p|escapejs }}')">Add More Work</button>
+
+    <hr>
+    <h3>Education</h3>
+    <div id="edu_formset">
+        {{ edu_formset.management_form }}
+        {% for form in edu_formset %}
+            <div class="form-group edu-form">
+                <button type="button" class="remove-form-btn" onclick="this.parentElement.remove()">❌</button>
+                {{ form.as_p }}
+            </div>
+        {% endfor %}
+    </div>
+    <button type="button" onclick="addForm('edu_formset', '{{ edu_formset.empty_form.as_p|escapejs }}')">Add More Education</button>
+
+    <hr>
+    <h3>Projects</h3>
+    <div id="proj_formset">
+        {{ proj_formset.management_form }}
+        {% for form in proj_formset %}
+            <div class="form-group proj-form">
+                <button type="button" class="remove-form-btn" onclick="this.parentElement.remove()">❌</button>
+                {{ form.as_p }}
+            </div>
+        {% endfor %}
+    </div>
+    <button type="button" onclick="addForm('proj_formset', '{{ proj_formset.empty_form.as_p|escapejs }}')">Add More Project</button>
+
+    <hr>
+    <h3>Certifications</h3>
+    <div id="cert_formset">
+        {{ cert_formset.management_form }}
+        {% for form in cert_formset %}
+            <div class="form-group cert-form">
+                <button type="button" class="remove-form-btn" onclick="this.parentElement.remove()">❌</button>
+                {{ form.as_p }}
+            </div>
+        {% endfor %}
+    </div>
+    <button type="button" onclick="addForm('cert_formset', '{{ cert_formset.empty_form.as_p|escapejs }}')">Add More Certification</button>
+
+    <hr>
+    <h3>Languages</h3>
+    <div id="lang_formset">
+        {{ lang_formset.management_form }}
+        {% for form in lang_formset %}
+            <div class="form-group lang-form">
+                <button type="button" class="remove-form-btn" onclick="this.parentElement.remove()">❌</button>
+                {{ form.as_p }}
+            </div>
+        {% endfor %}
+    </div>
+    <button type="button" onclick="addForm('lang_formset', '{{ lang_formset.empty_form.as_p|escapejs }}')">Add More Language</button>
+
+    <hr>
+    <button type="submit">Submit Resume</button>
+</form>
+
+<script>
+function addForm(formsetId, emptyFormHtml) {
+    const formset = document.getElementById(formsetId);
+    const totalFormsInput = formset.querySelector('input[name$="-TOTAL_FORMS"]');
+    const currentFormCount = parseInt(totalFormsInput.value);
+    const newFormHtml = emptyFormHtml.replace(/__prefix__/g, currentFormCount);
+
+    const wrapper = document.createElement("div");
+    wrapper.classList.add("form-group");
+    wrapper.innerHTML = `<button type="button" class="remove-form-btn" onclick="this.parentElement.remove()">❌</button>` + newFormHtml;
+    formset.appendChild(wrapper);
+
+    totalFormsInput.value = currentFormCount + 1;
+}
+</script>
+
+</body>
+</html>

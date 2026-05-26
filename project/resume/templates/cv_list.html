@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CV List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: #f9f9f9;
+            color: #2c3e50;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.4rem;
+            color: #1a202c;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            gap: 24px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px 24px;
+            width: 320px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #2c3e50;
+        }
+
+        .section-title {
+            margin-top: 16px;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 8px 0 12px;
+        }
+
+        .card p {
+            margin: 4px 0;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tag {
+            background-color: #edf2f7;
+            color: #2d3748;
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        .view-button {
+            margin-top: auto;
+            align-self: flex-start;
+            margin-top: 16px;
+            padding: 8px 16px;
+            background-color: #3182ce;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .view-button:hover {
+            background-color: #2b6cb0;
+        }
+
+        .no-cvs {
+            text-align: center;
+            color: #999;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1> MY CV</h1>
+</header>
+
+{% if cvs %}
+    <div class="container">
+        {% for cv in cvs %}
+            <div class="card">
+                <h2>{{ cv.full_name }}</h2>
+
+                <p class="section-title">Contact</p>
+                <hr>
+                <p><strong>Email:</strong> {{ cv.email }}</p>
+                <p><strong>Phone:</strong> {{ cv.phone }}</p>
+
+                <p class="section-title">Skills</p>
+                <hr>
+                <div class="skills">
+                    {% for skill in cv.skills %}
+                        <span class="skill-tag">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+
+                <a href="{% url 'resume_detail' cv.id %}" class="view-button">View Full CV</a>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="no-cvs">No CVs found.</p>
+{% endif %}
+
+</body>
+</html>

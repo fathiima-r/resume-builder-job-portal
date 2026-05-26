@@ -1,0 +1,170 @@
+{% extends 'company_header.html' %}
+{% block content %}
+<style>
+    body {
+        background-color: #f1f5f9;
+    }
+
+    .card {
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        margin-top: 40px;
+        margin-bottom: 40px;
+        overflow: hidden;
+        background-color: #ffffff;
+    }
+
+    .card-header {
+        background: linear-gradient(90deg, #007bff);
+        color: white;
+        text-align: center;
+        padding: 25px 0;
+    }
+
+    .card-header h2 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #1e3a8a;
+        margin-bottom: 5px;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        height: 45px;
+        padding: 10px 15px;
+        border: 1px solid #ced4da;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    textarea {
+        height: 120px;
+        resize: none;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+        padding: 14px 20px;
+        font-size: 16px;
+        border-radius: 8px;
+        width: 100%;
+        font-weight: 500;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+
+    .text-danger {
+        font-size: 13px;
+        margin-top: 5px;
+    }
+</style>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-7">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Edit Vacancy</h2>
+                </div>
+                <div class="card-body px-4 py-4">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post" id="vacancyForm">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="id_job_name" class="form-label">Job Name</label>
+                            {{ form.job_name }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_job_category" class="form-label">Job Category</label>
+                            {{ form.job_category }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_job_description" class="form-label">Job Description</label>
+                            {{ form.job_description }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_lastdate" class="form-label">Last Date</label>
+                            {{ form.lastdate }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_no_of_vacancy" class="form-label">No. of Vacancies</label>
+                            {{ form.no_of_vacancy }}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mt-3">Update Vacancy</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("vacancyForm");
+
+        const fields = [
+            { id: "id_job_name", message: "Job name is required" },
+            { id: "id_job_category", message: "Job category is required" },
+            { id: "id_job_description", message: "Job description is required" },
+            { id: "id_lastdate", message: "Last date is required" },
+            { id: "id_no_of_vacancy", message: "Number of vacancies is required" }
+        ];
+
+        fields.forEach(({ id, message }) => {
+            const input = document.getElementById(id);
+            input.addEventListener("blur", () => validateField(input, message));
+            input.addEventListener("input", () => clearError(input));
+        });
+
+        function validateField(input, message) {
+            const value = input.value.trim();
+            clearError(input);
+            if (value === "") {
+                const error = document.createElement("div");
+                error.className = "text-danger";
+                error.innerText = message;
+                input.parentNode.appendChild(error);
+                return false;
+            }
+            return true;
+        }
+
+        function clearError(input) {
+            const error = input.parentNode.querySelector(".text-danger");
+            if (error) error.remove();
+        }
+
+        form.addEventListener("submit", function (e) {
+            let isValid = true;
+            fields.forEach(({ id, message }) => {
+                const input = document.getElementById(id);
+                if (!validateField(input, message)) {
+                    isValid = false;
+                }
+            });
+
+            if (!isValid) {
+                e.preventDefault();
+            }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'expert_header.html' %}
+{% block content %}
+<style>
+    body {
+        background: #f8fafc;
+    }
+
+    .card {
+        border-radius: 16px;
+        box-shadow: 0 4px 24px rgba(60, 72, 100, 0.09);
+    }
+
+    h2 {
+        color: #3b3b6d;
+        font-weight: 700;
+    }
+
+    label {
+        font-weight: 600;
+        color: #1e293b;
+    }
+
+    .form-control, select, textarea {
+        border-radius: 12px;
+        border: 1px solid #d1d5db;
+        padding: 10px 14px;
+        width: 100%;
+    }
+
+    textarea {
+        min-height: 120px;
+        resize: vertical;
+        font-size: 15px;
+    }
+
+    .form-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .form-label-inline {
+        min-width: 150px;
+        margin: 0;
+    }
+
+    .btn-primary {
+        background: linear-gradient(to right, #6366f1, #3b82f6);
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(to right, #4f46e5, #2563eb);
+        color: white;
+    }
+
+    .btn-secondary {
+        background-color: #64748b;
+        color: white;
+        border-radius: 12px;
+        padding: 14px;
+        border: none;
+    }
+
+    .btn-secondary:hover {
+        background-color: #475569;
+        color: white;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card p-4">
+                <h2 class="mb-4 text-center">Edit Tip</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="form-row">
+                        <label for="id_tip_category" class="form-label form-label-inline">Tip Category</label>
+                        {{ form.tip_category }}
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="id_description" class="form-label">Tip Description</label>
+                        {{ form.description }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Update Tip</button>
+                    <a href="{% url 'tips_list' %}" class="btn btn-secondary w-100 mt-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'index_header.html' %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #fdfdfd;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .contact-section {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 40px;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-section h2 {
+        text-align: center;
+        color: #fb246a;
+        font-size: 32px;
+        margin-bottom: 24px;
+        font-weight: 600;
+    }
+
+    .contact-info {
+        font-size: 16px;
+        color: #333;
+        line-height: 1.8;
+    }
+
+    .contact-info i {
+        color: #fb246a;
+        margin-right: 10px;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    @media (max-width: 768px) {
+        .contact-section {
+            padding: 24px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="contact-section">
+        <h2>Contact Us</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>Email: support@eresumebuilder.com</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>Phone: +91 98765 43210</span>
+            </div>
+           
+            <div class="contact-item">
+                <i class="fas fa-clock"></i>
+                <span>Working Hours: 24 * 7</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+{% endblock %}

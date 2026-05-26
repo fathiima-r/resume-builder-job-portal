@@ -1,0 +1,260 @@
+{% extends 'user_header.html' %}
+{% block content %}
+
+<style>
+    .vacancy-card {
+        border-radius: 18px;
+        box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+        border: 1px solid #f1f1f1;
+        background: #fff;
+        transition: box-shadow 0.2s, transform 0.2s;
+        padding: 0;
+        min-height: 370px;
+        margin: 0 auto;
+    }
+
+    .vacancy-card:hover {
+        box-shadow: 0 12px 32px rgba(81,80,80,0.18);
+        transform: translateY(-6px) scale(1.02);
+    }
+
+    .vacancy-card .card-body {
+        padding: 1.5rem 1.2rem 1.2rem 1.2rem;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .vacancy-card .card-title {
+        color: rgb(221, 92, 118);
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.5px;
+    }
+
+    .vacancy-card .card-text strong {
+        color: #b23a48;
+    }
+
+    .vacancy-card .btn {
+        font-size: 1.08rem;
+        padding: 10px 0;
+        border-radius: 7px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        text-align: center;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: normal;
+    }
+
+    .vacancy-card .btn-primary {
+        background: #1976d2;
+        border: none;
+        color: #fff;
+        width: 100%;
+    }
+
+    .vacancy-card .btn-primary:hover {
+        background: #125ea2;
+    }
+
+    .vacancy-card .btn-dark,
+    .vacancy-card .btn-secondary {
+        cursor: not-allowed;
+        opacity: 0.7;
+        pointer-events: none;
+        box-shadow: none;
+        transition: none;
+        width: 100%;
+    }
+
+    .vacancy-card .btn-secondary {
+        background: #339ea6;
+        color: #fff;
+        border: none;
+    }
+
+    .vacancy-card .btn-dark {
+        background: #5f5c5c;
+        color: #fff;
+        border: none;
+    }
+
+    .vacancy-card .card-footer {
+        background: transparent;
+        border-top: none;
+        padding: 0.5rem 1.2rem 1rem 1.2rem;
+    }
+
+    .vacancy-card .meta {
+        font-size: 0.93rem;
+        color: #888;
+        margin-bottom: 0.2rem;
+    }
+
+    .vacancy-card .last-date {
+        font-size: 0.97rem;
+        color: #b23a48;
+        font-weight: 600;
+    }
+
+    .vacancy-card .company-name {
+        font-size: 1.05rem;
+        color: #444;
+        font-weight: 600;
+    }
+
+    .vacancy-card .category {
+        font-size: 0.98rem;
+        color: #7c3f58;
+        font-weight: 500;
+    }
+
+    .vacancy-card .desc {
+        font-size: 0.97rem;
+        color: #555;
+        margin-bottom: 0.5rem;
+    }
+
+    .search-bar {
+        background: #fff0f5;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 8px rgba(221,92,118,0.07);
+    }
+
+    .search-bar input, .search-bar button {
+        border-radius: 8px !important;
+    }
+
+    .vacancy-card .btn-row {
+        display: flex;
+        gap: 4%;
+        margin-top: 10px;
+        justify-content: space-between;
+    }
+
+    .vacancy-card .btn-row a,
+    .vacancy-card .btn-row button {
+        width: 48%;
+    }
+
+    .read-more {
+        color: #007bff;
+        cursor: pointer;
+        font-size: 0.92rem;
+        margin-top: 4px;
+        display: inline-block;
+    }
+
+    @media (max-width: 768px) {
+        .vacancy-card {
+            max-width: 100%;
+        }
+
+        .vacancy-card .btn-row {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .vacancy-card .btn-row a,
+        .vacancy-card .btn-row button {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4" style="color:rgb(221, 92, 118);font-weight:700;">Available Vacancies</h2>
+
+    <!-- Search Form -->
+    <form method="get" class="search-bar">
+        <div class="row">
+            <div class="col-md-3 mb-2">
+                <input type="text" name="job_name" class="form-control" placeholder="Job Name" value="{{ request.GET.job_name }}">
+            </div>
+            <div class="col-md-3 mb-2">
+                <input type="text" name="job_category" class="form-control" placeholder="Job Category" value="{{ request.GET.job_category }}">
+            </div>
+            <div class="col-md-3 mb-2">
+                <input type="text" name="business_name" class="form-control" placeholder="Company Name" value="{{ request.GET.business_name }}">
+            </div>
+            <div class="col-md-3 mb-2">
+                <button type="submit" class="btn btn-block w-100">Search</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Vacancy List -->
+    <div class="row mt-4 mb-4">
+        {% for vacancy in vacancies %}
+            <div class="col-md-6 mb-4">
+                <div class="vacancy-card h-100 d-flex flex-column">
+                    <div class="card-body d-flex flex-column">
+                        <div class="company-name mb-1">
+                            {% with company=vacancy.loginid.company_set.first %}
+                                {{ company.business_name }}
+                            {% endwith %}
+                        </div>
+                        <div class="meta mb-1"><span class="category">{{ vacancy.job_category }}</span></div>
+                        <h5 class="card-title">{{ vacancy.job_name }}</h5>
+
+                        <div class="desc mb-2">
+                            <strong>Description:</strong><br>
+                            <span class="desc-text">
+                                {{ vacancy.job_description|truncatechars:120|linebreaksbr }}
+                            </span>
+                            {% if vacancy.job_description|length > 120 %}
+                                <span class="read-more" onclick="toggleDescription(this)">Read More</span>
+                                <span class="full-text d-none">{{ vacancy.job_description|linebreaksbr }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="meta"><strong>No.of Vacancy: </strong>{{ vacancy.no_of_vacancy }}</div>
+                        <div class="meta">Email: {{ vacancy.loginid.email }}</div>
+                        <div class="meta">Added On: {{ vacancy.created_at }}</div>
+                        <div class="last-date mb-2">Last Date: {{ vacancy.lastdate }}</div>
+
+                        <div class="mt-auto btn-row">
+                            {% if vacancy.lastdate < today %}
+                                <button class="btn btn-dark" disabled>Application Closed</button>
+                                <a href="{% url 'chat_with_company' company_id=vacancy.loginid.id %}" class="btn btn">Send Message</a>
+                            {% elif vacancy.id in applied_jobs %}
+                                <button class="btn btn-secondary" disabled>Already Applied</button>
+                                <a href="{% url 'chat_with_company' company_id=vacancy.loginid.id %}" class="btn btn">Send Message</a>
+                            {% else %}
+                                <a href="{% url 'apply' vacancy.id %}" class="btn btn-primary">Apply Now</a>
+                                <a href="{% url 'chat_with_company' company_id=vacancy.loginid.id %}" class="btn btn">Send Message</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-center mt-5">No vacancies available matching your search criteria.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+function toggleDescription(elem) {
+    const parent = elem.closest('.desc');
+    const fullText = parent.querySelector('.full-text');
+    const shortText = parent.querySelector('.desc-text');
+
+    if (elem.textContent === "Read More") {
+        shortText.textContent = fullText.textContent;
+        elem.textContent = "Read Less";
+    } else {
+        shortText.textContent = fullText.textContent.slice(0, 120) + "...";
+        elem.textContent = "Read More";
+    }
+}
+</script>
+
+{% endblock %}

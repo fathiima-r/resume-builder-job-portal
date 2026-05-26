@@ -1,0 +1,203 @@
+{% extends 'company_header.html' %}
+{% block content %}
+<style>
+  .card {
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    padding: 30px;
+    background: #ffffff;
+    margin: 40px auto;
+  }
+
+  .section-heading {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #1e3a8a;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table th {
+    background-color: #f1f5ff;
+    color: #1e3a8a;
+    font-size: 14px;
+    text-align: center;
+    padding: 14px;
+  }
+
+  .table td {
+    font-size: 14px;
+    padding: 12px;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .badge {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+
+  .btn-sm-custom {
+    font-size: 13px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+  .btn-resume {
+    background-color: #e2e8f0;
+    color: #1e40af;
+    border: 1px solid #1e40af;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: 0.3s ease;
+  }
+
+  .btn-resume:hover {
+    background-color: #1e40af;
+    color: #fff;
+  }
+
+  .btn-group-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .text-muted {
+    font-size: 13px;
+    color: #6b7280;
+  }
+
+  @media (max-width: 768px) {
+    .section-heading {
+      font-size: 22px;
+    }
+
+    .table th, .table td {
+      font-size: 12px;
+      padding: 10px;
+    }
+
+    .btn-sm-custom {
+      font-size: 12px;
+      padding: 5px 8px;
+    }
+
+    .btn-resume {
+      font-size: 12px;
+    }
+  }
+</style>
+
+<div class="container">
+  <div class="card">
+    <h2 class="section-heading">📄 Applicants for {{ vacancy.job_name }}</h2>
+
+    {% if applicants %}
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Resume</th>
+              <th>Applied Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+              <th>Exam Questions</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for applicant in applicants %}
+              <tr>
+                <td>{{ applicant.loginid.candidate.name }}</td>
+                <td>{{ applicant.loginid.email }}</td>
+                <td>
+                  <a href="{{ applicant.resume.url }}" target="_blank" class="btn-resume">
+                    📄 View Resume
+                  </a>
+                </td>
+                <td>{{ applicant.applied_date }}</td>
+                <td>
+                  {% if applicant.status == 1 %}
+                    <span class="badge bg-success">Accepted</span>
+                  {% elif applicant.status == 2 %}
+                    <span class="badge bg-danger">Rejected</span>
+                  {% else %}
+                    <span class="badge bg-secondary">Pending</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <div class="btn-group-vertical">
+                    <form method="post" action="{% url 'accept_status' applicant.id %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-success btn-sm btn-sm-custom"
+                        {% if applicant.status != 0 %} disabled {% endif %}>
+                        ✅ Accept
+                      </button>
+                    </form>
+                    <form method="post" action="{% url 'reject_status' applicant.id %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-danger btn-sm btn-sm-custom"
+                        {% if applicant.status != 0 %} disabled {% endif %}>
+                        ❌ Reject
+                      </button>
+                    </form>
+                  </div>
+                </td>
+                <td>
+                  {% if applicant.status == 1 %}
+                    <div class="btn-group-vertical">
+                      <form method="post" action="{% url 'prepare_questions' applicant.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-warning btn-sm btn-sm-custom">
+                          🛠️ Prepare
+                        </button>
+                      </form>
+                      {% if applicant.questions_submitted %}
+                        <span class="badge bg-success">✅ Submitted</span>
+                      {% else %}
+                        <form method="post" action="{% url 'submit_questions' applicant.id %}">
+                          {% csrf_token %}
+                          <button type="submit" class="btn btn-primary btn-sm btn-sm-custom">
+                            📝 Submit
+                          </button>
+                        </form>
+                      {% endif %}
+                    </div>
+                  {% else %}
+                    <span class="text-muted">-</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if applicant.exam_attended %}
+                    <a href="{% url 'resultlist' vacancy.id %}" class="btn btn-info btn-sm btn-sm-custom">
+                      📊 View Result
+                    </a>
+                  {% else %}
+                    <span class="text-muted">Not attended</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-center mt-3 text-muted">🚫 No applicants found.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,215 @@
+{% extends "company_header.html" %}
+{% block content %}
+<div class="container mt-5">
+  <div class="card custom-interview-card">
+    <h3 class="custom-heading">📅 Scheduled Interviews</h3>
+
+    {% if interviews %}
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle custom-table">
+          <thead>
+            <tr>
+              <th>Candidate Name</th>
+              <th>Email</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Actions</th>
+              <th>Interview</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for interview in interviews %}
+            <tr>
+              <td>{{ interview.applyid.loginid.candidate.name }}</td>
+              <td>{{ interview.applyid.loginid.email }}</td>
+              <td>{{ interview.interview_date }}</td>
+              <td>{{ interview.interview_time }}</td>
+              <td>{{ interview.interview_descr }}</td>
+              <td>
+                {% if interview.interview_result_status == 'Selected' %}
+                  <span class="badge bg-success">Selected</span>
+                {% elif interview.interview_result_status == 'Rejected' %}
+                  <span class="badge bg-danger">Rejected</span>
+                {% else %}
+                  <span class="badge bg-secondary">Pending</span>
+                {% endif %}
+              </td>
+              <td>
+                <a href="{% url 'update_interview_result' interview.id 'Selected' %}" class="btn custom-btn custom-btn-success">✅ Select</a>
+                <a href="{% url 'update_interview_result' interview.id 'Rejected' %}" class="btn custom-btn custom-btn-danger">❌ Reject</a>
+              </td>
+              <td>
+                <button class="btn custom-btn custom-btn-outline-info conduct-btn"
+                        data-date="{{ interview.interview_date }}"
+                        data-time="{{ interview.interview_time }}"
+                        data-status="{{ interview.interview_result_status }}">
+                  🎥 Conduct
+                </button>
+                <a href="{% url 'delete_interview_schedule' interview.id %}" class="btn custom-btn custom-btn-outline-danger delete-btn">🗑️ Delete</a>
+                <a href="{% url 'interviewedit' interview.id %}" class="btn custom-btn custom-btn-warning">✏️ Edit</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted text-center">No interviews scheduled.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Scoped Styles for this page only -->
+<style>
+  .custom-interview-card {
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    padding: 30px;
+    margin-bottom: 50px;
+  }
+
+  .custom-heading {
+    color: #1e3a8a;
+    font-weight: 600;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .custom-table th {
+    background-color: #f1f5ff;
+    color: #1e3a8a;
+    text-align: center;
+    font-size: 14px;
+    padding: 14px;
+  }
+
+  .custom-table td {
+    text-align: center;
+    font-size: 14px;
+    padding: 12px;
+    vertical-align: middle;
+  }
+
+  .custom-btn {
+    font-size: 14px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin: 3px;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .custom-btn-success {
+    background-color: #16a34a;
+    color: #fff;
+  }
+
+  .custom-btn-success:hover {
+    background-color: #15803d;
+  }
+
+  .custom-btn-danger {
+    background-color: #dc2626;
+    color: #fff;
+  }
+
+  .custom-btn-danger:hover {
+    background-color: #b91c1c;
+  }
+
+  .custom-btn-warning {
+    background-color: #f59e0b;
+    color: #fff;
+  }
+
+  .custom-btn-warning:hover {
+    background-color: #d97706;
+  }
+
+  .custom-btn-outline-info {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #0369a1;
+  }
+
+  .custom-btn-outline-info:hover {
+    background-color: #0369a1;
+    color: white;
+  }
+
+  .custom-btn-outline-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #991b1b;
+  }
+
+  .custom-btn-outline-danger:hover {
+    background-color: #991b1b;
+    color: white;
+  }
+
+  .custom-btn[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 768px) {
+    .custom-table th,
+    .custom-table td {
+      font-size: 12px;
+    }
+
+    .custom-btn {
+      font-size: 12px;
+      padding: 10px 14px;
+    }
+  }
+</style>
+
+<script>
+  // Conduct Interview Time Check
+  document.addEventListener("DOMContentLoaded", function () {
+    const conductButtons = document.querySelectorAll(".conduct-btn");
+
+    conductButtons.forEach(button => {
+      const date = button.getAttribute("data-date");
+      const time = button.getAttribute("data-time");
+      const status = button.getAttribute("data-status");
+
+      const interviewDateTime = new Date(`${date}T${time}`);
+      const now = new Date();
+
+      const startWindow = new Date(interviewDateTime.getTime() - 30 * 60 * 1000);
+      const endWindow = new Date(interviewDateTime.getTime() + 30 * 60 * 1000);
+
+      const isFinalized = status === "Selected" || status === "Rejected";
+      const isInTime = now >= startWindow && now <= endWindow;
+
+      if (!isInTime || isFinalized) {
+        button.disabled = true;
+        button.title = isFinalized ? "Interview already finalized" : "Available 30 mins before or after scheduled time";
+      } else {
+        button.disabled = false;
+        button.title = "Click to conduct interview";
+        button.onclick = () => {
+          window.location.href = "#"; // Replace with actual conduct link
+        };
+      }
+    });
+
+    // Confirm before delete
+    const deleteButtons = document.querySelectorAll('.delete-btn');
+    deleteButtons.forEach(button => {
+      button.addEventListener('click', function (e) {
+        const confirmed = confirm("Are you sure you want to delete this interview?");
+        if (!confirmed) {
+          e.preventDefault();
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}

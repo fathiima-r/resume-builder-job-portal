@@ -1,0 +1,116 @@
+{% extends 'user_header.html' %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #f9f9f9;
+    }
+
+    .section-title {
+        color: #fb246a;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 40px;
+        text-transform: uppercase;
+    }
+
+    .card {
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        border: none;
+        transition: transform 0.3s ease;
+        background-color: #fff;
+        height: 100%;
+    }
+
+    .card:hover {
+        transform: translateY(-6px);
+    }
+
+    .card-title {
+        color: #333;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 12px;
+    }
+
+    .card p {
+        margin-bottom: 8px;
+        color: #555;
+        font-size: 15px;
+    }
+
+    .highlight-line {
+        background-color: #ffe5ec;
+        color: #d6336c;
+        font-weight: bold;
+        padding: 4px 8px;
+        border-radius: 4px;
+    }
+
+    .read-more-link {
+        color: #fb246a;
+        font-weight: 500;
+        cursor: pointer;
+        font-size: 14px;
+        margin-left: 5px;
+    }
+
+    .btn-primary {
+        background-color: #fb246a;
+        border: none;
+        font-size: 14px;
+        padding: 16px 22px;
+        border-radius: 20px;
+    }
+
+    .btn-primary:hover {
+        background-color: #e01c5d;
+    }
+</style>
+
+<div class="container py-5">
+    <h3 class="section-title">Suggested Vacancies for You</h3>
+
+    {% if vacancies %}
+        <div class="row g-4">
+            {% for vacancy in vacancies %}
+                <div class="col-md-6 col-lg-6">
+                    <div class="card p-4">
+                        <h5 class="card-title">{{ vacancy.job_name }}</h5>
+
+                        <p><strong>Company:</strong> {{ vacancy.loginid.company.business_name }}</p>
+                        <p><strong>Location:</strong> {{ vacancy.loginid.company.city }}</p>
+                        <p id="desc-{{ vacancy.id }}">
+                            {{ vacancy.job_description|truncatewords:20|linebreaksbr }}...
+                            <span class="read-more-link"
+                                  onclick="showFullDesc({{ vacancy.id }}, `{{ vacancy.job_description|escapejs }}`, `{{ request.session.qualification|default:''|escapejs }}`)">
+                                Read more
+                            </span>
+                        </p>
+
+                        <a href="{% url 'apply' vacancy.id %}" class="btn btn-primary mt-2">Apply Now</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center text-muted mt-5">No suggested vacancies found for your qualification.</p>
+    {% endif %}
+</div>
+
+<script>
+    function showFullDesc(id, fullDesc, qualificationLine) {
+        const descEl = document.getElementById("desc-" + id);
+
+        // Highlight full "Qualification: ..." line
+        if (qualificationLine.trim() !== "") {
+            const regex = new RegExp("(Qualification\\s*:\\s*" + qualificationLine + ")", "i");
+            fullDesc = fullDesc.replace(regex, '<span class="highlight-line">$1</span>');
+        }
+
+        descEl.innerHTML = fullDesc;
+    }
+</script>
+
+{% endblock %}

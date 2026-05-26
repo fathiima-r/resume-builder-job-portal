@@ -1,0 +1,117 @@
+{% extends 'user_header.html' %}
+{% block content %}
+
+<style>
+    .card {
+        border-radius: 20px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        background-color: #fff;
+        padding: 32px;
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+
+    h2 {
+        font-size: 28px;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 30px;
+        color: #1e40af;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th {
+        background-color: #f1f5f9;
+        font-weight: 600;
+        text-align: center;
+        padding: 14px;
+        color: #1e3a8a;
+    }
+
+    td {
+        padding: 14px;
+        text-align: center;
+        font-size: 16px;
+        vertical-align: middle;
+    }
+
+    .btn-status {
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-weight: 500;
+        color: white;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .selected {
+        background-color: #16a34a;
+    }
+
+    .rejected {
+        background-color: #dc2626;
+    }
+
+    .interview-btn {
+        background-color: #2563eb;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+        font-size: 14px;
+    }
+
+    .interview-btn:hover {
+        background-color: #1d4ed8;
+    }
+
+    .text-muted {
+        color: #6b7280;
+    }
+</style>
+
+<div class="container">
+    <div class="card">
+        <h2>📘 Your Exam Result</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Marks</th>
+                    <th>Status</th>
+                    <th>Interview</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ score }} / {{ total }}</td>
+                    <td>
+                        {% if status == "Selected" %}
+                            <span class="btn-status selected">✅ Selected</span>
+                        {% elif status == "Rejected" %}
+                            <span class="btn-status rejected">❌ Rejected</span>
+                        {% else %}
+                            <span class="text-muted">⏳ Pending Review</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if status == "Selected" and interview %}
+                            <a href="{% url 'interviewdetails' interview.id %}" class="interview-btn">
+                                📅 View Schedule
+                            </a>
+                        {% else %}
+                            <span class="text-muted">Not available</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

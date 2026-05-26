@@ -1,0 +1,189 @@
+{% extends 'company_header.html' %}
+{% block content %}
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .card {
+        background-color: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        padding: 20px;
+        position: relative;
+    }
+
+    .add-btn-top {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        padding: 14px 28px;
+        font-size: 16px;
+        border-radius: 25px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        text-decoration: none;
+        transition: 0.3s ease;
+    }
+
+    .add-btn-top:hover {
+        background-color: #0056b3;
+        color: white;
+    }
+
+    h2 {
+        color: #1e3a8a;
+        font-weight: 600;
+        padding-right: 150px;
+    }
+
+    .table thead {
+        background-color: #1e3a8a;
+        color: white;
+        text-align: center;
+    }
+
+    .table td, .table th {
+        vertical-align: middle;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    .read-more {
+        display: inline-block;
+        color: #007bff;
+        cursor: pointer;
+        margin-top: 5px;
+        font-size: 13px;
+    }
+
+    .btn-sm {
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        width: 100%;
+    }
+
+    .btn-warning {
+        background-color: #ffc107;
+        color: #212529;
+        border: none;
+    }
+
+    /* Remove peach hover */
+    .btn-warning:hover {
+        background-color: #ffc107;
+        color: #212529;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border: none;
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+    }
+
+    .btn-info {
+        background-color: #17a2b8;
+        border: none;
+    }
+
+    .btn-info:hover {
+        background-color: #138496;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+    }
+
+    .action-buttons .btn {
+        flex: 1;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <div class="card">
+        <a href="{% url 'vacancyadd' %}" class="add-btn-top">➕ Add New Vacancy</a>
+        <h2 class="text-center mb-4">📄 Vacancy List</h2>
+
+        <div class="table-responsive">
+            {% if vacancies %}
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>Job Name</th>
+                            <th>Job Category</th>
+                            <th>Job Description</th>
+                            <th>No. of Vacancies</th>
+                            <th>Last Date</th>
+                            <th>Actions</th>
+                            <th>Exam</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for vacancy in vacancies %}
+                            <tr>
+                                <td>{{ vacancy.job_name }}</td>
+                                <td>{{ vacancy.job_category }}</td>
+                                <td>
+                                    <span class="short-desc" id="short-{{ vacancy.id }}">
+                                        {{ vacancy.job_description|linebreaksbr|truncatechars:60 }}
+                                        {% if vacancy.job_description|length > 60 %}
+                                            <span class="read-more" onclick="toggleDesc({{ vacancy.id }})">Read more</span>
+                                        {% endif %}
+                                    </span>
+                                    <span class="full-desc d-none" id="full-{{ vacancy.id }}">
+                                        {{ vacancy.job_description|linebreaksbr }}
+                                        <span class="read-more" onclick="toggleDesc({{ vacancy.id }}, true)">Read less</span>
+                                    </span>
+                                </td>
+                                <td>{{ vacancy.no_of_vacancy }}</td>
+                                <td>{{ vacancy.lastdate }}</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="{% url 'vacancyedit' vacancy.id %}" class="btn btn-warning btn-sm">Edit</a>
+                                        <a href="{% url 'vacancydelete' vacancy.id %}" class="btn btn-danger btn-sm"
+                                           onclick="return confirm('Are you sure you want to delete this vacancy?');">
+                                           Delete
+                                        </a>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="{% url 'scheduleexam' vacancy.id %}" class="btn btn-info btn-sm">Schedule</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="text-center text-muted">No vacancies added yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleDesc(id, showShort = false) {
+        const shortDesc = document.getElementById(`short-${id}`);
+        const fullDesc = document.getElementById(`full-${id}`);
+
+        if (showShort) {
+            shortDesc.classList.remove('d-none');
+            fullDesc.classList.add('d-none');
+        } else {
+            shortDesc.classList.add('d-none');
+            fullDesc.classList.remove('d-none');
+        }
+    }
+</script>
+{% endblock %}

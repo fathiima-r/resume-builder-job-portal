@@ -1,0 +1,68 @@
+{% extends 'index_header.html' %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #fdfdfd;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .about-section {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 40px;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .about-section h2 {
+        text-align: center;
+        color: #fb246a;
+        font-size: 32px;
+        margin-bottom: 24px;
+        font-weight: 600;
+    }
+
+    .about-section p {
+        font-size: 16px;
+        color: #333;
+        line-height: 1.7;
+        margin-bottom: 16px;
+        text-align: justify;
+    }
+
+    .about-highlight {
+        color: #fb246a;
+        font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+        .about-section {
+            padding: 24px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="about-section">
+        <h2>About Us</h2>
+        <p>
+            Welcome to <span class="about-highlight">E-Resume Builder</span>, an innovative platform designed to revolutionize how candidates apply for jobs and companies recruit top talent.
+        </p>
+        <p>
+            Our platform uses <span class="about-highlight">Natural Language Processing (NLP)</span> and <span class="about-highlight">Machine Learning (ML)</span> to intelligently parse resumes, extract valuable information, and automatically match candidates to suitable job roles. 
+        </p>
+        <p>
+            Job seekers can easily build visually appealing, professional resumes tailored to specific roles, attend expert guidance sessions, and receive AI-generated interview questions. Meanwhile, employers gain access to powerful tools for posting vacancies, managing applicants, and conducting smart video interviews.
+        </p>
+        <p>
+            With features like resume parsing, dynamic job matching, expert mentoring, and real-time updates, <span class="about-highlight">we streamline the hiring process end-to-end</span>.
+        </p>
+        <p>
+            Whether you're a job seeker aiming to stand out or a recruiter searching for the right fit, <span class="about-highlight">E-Resume Builder</span> is here to make recruitment faster, smarter, and easier.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

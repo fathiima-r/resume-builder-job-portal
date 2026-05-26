@@ -1,0 +1,202 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #fef5f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .login-container {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .logo {
+      display: block;
+      margin: 0 auto 1.5rem auto;
+      width: 90px;
+      height: 90px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #fb246a;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group ion-icon {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      transform: translateY(-50%);
+      color: #aaa;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 14px 14px 42px;
+      border: 1px solid #ccc;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: #fb246a;
+    }
+
+    .input-group .show-hide {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #888;
+    }
+
+    .login {
+      background: #fb246a;
+      color: white;
+      font-size: 1.1rem;
+      padding: 14px;
+      width: 100%;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .login:hover {
+      background: #e91e63;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+
+    .footer a {
+      font-size: 0.95rem;
+      color: #fb246a;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .messages {
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .alert-danger {
+      color: red;
+      font-size: 0.9rem;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+  <form method="post">
+    {% csrf_token %}
+    <div class="login-container">
+
+      <!-- Logo with pink background -->
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="#fb246a"/>
+        <path fill="#fff" d="M64 42h-2v-6c0-6.6-5.4-12-12-12s-12 5.4-12 12v6h-2c-2.2 0-4 1.8-4 4v22c0 2.2 1.8 4 4 4h28c2.2 0 4-1.8 4-4V46c0-2.2-1.8-4-4-4zm-18-6c0-3.3 2.7-6 6-6s6 2.7 6 6v6h-12v-6zm14 30H40V48h20v18z"/>
+      </svg>
+
+      <h2>Login</h2>
+
+      <!-- Email -->
+      <label for="email">Email Address</label>
+      <div class="input-group">
+        <ion-icon name="mail-outline"></ion-icon>
+        <input type="email" name="email" id="email" placeholder="you@example.com" required>
+      </div>
+
+      <!-- Password -->
+      <label for="password">Password</label>
+      <div class="input-group">
+        <ion-icon name=""></ion-icon>
+        <input class="pas" type="password" name="password" id="password" placeholder="••••••••" required>
+        <ion-icon class="show-hide" name="eye-outline"></ion-icon>
+      </div>
+
+      <button type="submit" class="login">Login</button>
+
+      <!-- Footer -->
+      <div class="footer">
+        <a href="{% url 'register' %}">Signup</a>
+        <a href="{% url 'forgot_password' %}">Forgot Password?</a>
+      </div>
+
+      <!-- Messages -->
+      {% if messages %}
+      <div class="messages">
+        <ul>
+          {% for message in messages %}
+          <li class="alert alert-danger">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </form>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const togglePassword = document.querySelector(".show-hide");
+      const passwordField = document.querySelector(".pas");
+
+      togglePassword.addEventListener("click", function () {
+        const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+        passwordField.setAttribute("type", type);
+        this.setAttribute("name", type === "password" ? "eye-outline" : "eye-off-outline");
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{% extends 'expert_header.html' %}
+{% block content %}
+<style>
+  .session-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  }
+
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+
+  h2 {
+    font-weight: 700;
+    color: #1e3a8a;
+    margin: 0;
+  }
+
+  table th {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    font-weight: 600;
+  }
+
+  .btn-start {
+    font-size: 17px;
+    padding: 9px 17px;
+    border-radius: 12px;
+    background-color: #2563eb;
+    color: #fff;
+    border: none;
+  }
+
+  .btn-start:hover {
+    background-color: #1d4ed8;
+  }
+
+  .btn-finished {
+    font-size: 17px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background-color: rgba(43, 144, 151, 0.79);
+    color: #fff;
+    border: none;
+    text-decoration: none;
+  }
+
+  .btn-finished:hover {
+    background-color: rgb(44, 199, 199);
+  }
+
+  .btn-secondary.disabled {
+    font-size: 17px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    background-color: #6c757d;
+    color: #fff;
+    border: none;
+  }
+
+  .alert-info {
+    background-color: #e0f7fa;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+  }
+</style>
+
+<div class="session-container">
+  <div class="header-row">
+    <h2>Your Booked Sessions</h2>
+    <a href="{% url 'finished_meetings' %}" class="btn-finished">View Finished &amp; Expired Slots</a>
+  </div>
+
+  {% if bookings %}
+    <table class="table table-striped mt-3 text-center align-middle">
+      <thead>
+        <tr>
+          <th>Candidate Name</th>
+          <th>Email</th>
+          <th>Date</th>
+          <th>Start Time</th>
+          <th>End Time</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for booking in bookings %}
+          <tr>
+            <td>{{ booking.candidate.name }} {{ booking.candidate.last_name }}</td>
+            <td>{{ booking.candidate.loginid.email }}</td>
+            <td>{{ booking.date }}</td>
+            <td>{{ booking.start_time }}</td>
+            <td>{{ booking.end_time }}</td>
+            <td>
+              {% if booking.date < now.date or booking.date == now.date and booking.end_time < now.time %}
+                <span class="btn-secondary disabled">Meeting Completed</span>
+              {% else %}
+                <a href="{% url 'videocall' booking.id %}" class="btn-start">Start Meeting</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="alert alert-info mt-4">No candidates have booked your slots yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

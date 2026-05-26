@@ -1,0 +1,40 @@
+{% extends 'admin_header.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">All User Complaints</h2>
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>User Type</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Subject</th>
+                <th>Complaint</th>
+                <th>Reply</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in complaints %}
+            <tr>
+                <td>{{ c.user_type }}</td>
+                <td>{{ c.user_name }}</td>
+                <td>{{ c.email }}</td>
+                <td>{{ c.subject }}</td>
+                <td>{{ c.complaint }}</td>
+                <td>
+                    {% if c.reply %}
+                        {{ c.reply }}
+                    {% else %}
+                        <span class="text-muted">No reply yet</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'complaintreply' c.id %}" class="btn btn-primary btn-sm">Reply</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

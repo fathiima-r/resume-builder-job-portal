@@ -1,0 +1,177 @@
+{% extends "index_header.html" %}
+{% block content %}
+<style>
+    .center-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 75vh;
+    }
+
+    .card {
+        border-radius: 1rem;
+        width: 30rem;
+    }
+
+    .card-title {
+        background-color: #fde6ef;
+        color: #fb246a;
+        font-weight: bold;
+        padding: 15px;
+        border-radius: 0.5rem;
+        font-size: 1.8rem;
+        text-align: center;
+    }
+
+    .dropdown-wrapper {
+        position: relative;
+        margin-bottom: 10px;
+        width: 100%;
+    }
+
+    .custom-select-box {
+        border: 1px solid #ccc;
+        padding: 15px;
+        font-size: 1.2rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        width: 100%;
+        user-select: none;
+        background-color: white;
+        position: relative;
+    }
+
+    .custom-select-box::after {
+        content: "▼";
+        font-size: 1rem;
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #888;
+        pointer-events: none;
+    }
+
+    .dropdown-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        position: absolute;
+        width: 100%;
+        border: 1px solid #ccc;
+        border-top: none;
+        background-color: white;
+        z-index: 1000;
+        display: none;
+        max-height: 200px;
+        overflow-y: auto;
+        border-radius: 0 0 0.5rem 0.5rem;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    .dropdown-list li {
+        padding: 12px 15px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .dropdown-list li:hover {
+        background-color: #fde6ef;
+        color: #fb246a;
+    }
+
+    .btn-primary {
+        background-color: #fb246a !important;
+        border: none !important;
+        color: #fff !important;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        font-size: 1.3rem;
+        height: 60px;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background-color: #e91e63 !important;
+        box-shadow: none !important;
+    }
+
+    .error-message {
+        color: red;
+        font-size: 0.95rem;
+        margin-top: 5px;
+        margin-left: 5px;
+        display: none;
+    }
+</style>
+
+<div class="container center-container">
+    <div class="card shadow">
+        <div class="card-body">
+            <h3 class="card-title mb-4">Select User Type</h3>
+            <form method="post" onsubmit="return validateSelection();">
+                {% csrf_token %}
+                <input type="hidden" name="user_type" id="user_type_hidden" required>
+
+                <div class="dropdown-wrapper">
+                    <div class="custom-select-box" id="selectedText">-- Select User Type --</div>
+                    <ul class="dropdown-list" id="dropdownOptions">
+                        <li data-value="">-- Select User Type --</li>
+                        <li data-value="candidate">Candidate</li>
+                        <li data-value="company">Company</li>
+                        <li data-value="expert">Expert</li>
+                    </ul>
+                </div>
+
+               
+                <div id="errorMsg" class="error-message">Please select a user type.</div>
+
+                <button type="submit" class="btn btn-primary">Continue</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const dropdown = document.getElementById("dropdownOptions");
+    const selectBox = document.getElementById("selectedText");
+    const hiddenInput = document.getElementById("user_type_hidden");
+    const errorMsg = document.getElementById("errorMsg");
+
+   
+    selectBox.addEventListener("click", () => {
+        dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+    });
+
+  
+    dropdown.querySelectorAll("li").forEach(option => {
+        option.addEventListener("click", () => {
+            const value = option.getAttribute("data-value");
+            const text = option.innerText;
+
+            hiddenInput.value = value;
+            selectBox.innerText = text;
+            dropdown.style.display = "none";
+            errorMsg.style.display = "none"; 
+        });
+    });
+
+    function validateSelection() {
+        if (hiddenInput.value === "") {
+            errorMsg.style.display = "block";
+            return false; 
+        }
+        return true;
+    }
+
+    
+    document.addEventListener("click", function (e) {
+        if (!document.querySelector(".dropdown-wrapper").contains(e.target)) {
+            dropdown.style.display = "none";
+        }
+    });
+</script>
+{% endblock %}

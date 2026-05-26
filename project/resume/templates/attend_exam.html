@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interview Exam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .exam-container {
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      max-width: 800px;
+      width: 90%;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      color: #3f51b5;
+      margin-bottom: 30px;
+    }
+
+    .question {
+      margin-bottom: 30px;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 20px;
+    }
+
+    .question p {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin: 6px 0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background 0.2s ease;
+      cursor: pointer;
+      background-color: #f9f9f9;
+    }
+
+    input[type="radio"] {
+      margin-right: 10px;
+    }
+
+    label:hover {
+      background-color: #e3f2fd;
+    }
+
+    button[type="submit"] {
+      display: block;
+      width: 100%;
+      background: linear-gradient(to right, #3f51b5, #5a55ae);
+      color: white;
+      font-size: 1rem;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+      margin-top: 20px;
+    }
+
+    button[type="submit"]:hover {
+      background: linear-gradient(to right, #5a55ae, #3f51b5);
+    }
+
+    @media (max-width: 600px) {
+      .exam-container {
+        padding: 20px;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="exam-container">
+    <h2>📝 Interview Exam</h2>
+    <form action="{% url 'submit_exam' apply.id %}" method="post">
+      {% csrf_token %}
+      {% for q in questions %}
+        <div class="question">
+          <p>{{ forloop.counter }}. {{ q.question_text }}</p>
+          <label><input type="radio" name="question_{{ q.id }}" value="A" required> A. {{ q.choice_a }}</label>
+          <label><input type="radio" name="question_{{ q.id }}" value="B"> B. {{ q.choice_b }}</label>
+          <label><input type="radio" name="question_{{ q.id }}" value="C"> C. {{ q.choice_c }}</label>
+          <label><input type="radio" name="question_{{ q.id }}" value="D"> D. {{ q.choice_d }}</label>
+        </div>
+      {% endfor %}
+      <button type="submit">🚀 Submit Exam</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{% extends 'user_header.html' %}
+{% block content %}
+
+<style>
+    .card {
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        background-color: #ffffff;
+        padding: 30px;
+        margin-top: 40px;
+        margin-bottom: 40px;
+        border: none;
+    }
+
+    h2 {
+        font-size: 26px;
+        font-weight: 600;
+        color: #1e3a8a;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #334155;
+        font-size: 15px;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 15px;
+        border: 1px solid #cbd5e1;
+    }
+
+    .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 0.15rem rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary {
+        background-color: #2563eb;
+        border: none;
+        padding: 20px 28px;
+        font-size: 16px;
+        font-weight: 500;
+        border-radius: 10px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: #1d4ed8;
+    }
+
+    .center-btn {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+        h2 {
+            font-size: 22px;
+        }
+        .btn-primary {
+            padding: 10px 20px;
+            font-size: 15px;
+        }
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <h2>Edit Complaint</h2>
+    <div class="card mx-auto" style="max-width: 700px;">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="subject" class="form-label">Subject</label>
+                    <input type="text" id="subject" name="subject" class="form-control" value="{{ complaint.subject }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="complaint" class="form-label">Complaint</label>
+                    <textarea id="complaint" name="complaint" class="form-control" rows="5" required>{{ complaint.complaint }}</textarea>
+                </div>
+                <div class="center-btn">
+                    <button type="submit" class="btn btn-primary">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,333 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ resume.full_name }} - Resume</title>
+</head>
+<body style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6;">
+
+    <!-- Name Centered -->
+    <h1 style="text-align: center; font-size: 28px; font-weight: bold; margin-bottom: 5px;">
+        {{ resume.full_name }}
+    </h1>
+
+    <!-- Contact Info -->
+    <p style="text-align: center; font-size: 14px; color: #333; margin-bottom: 20px;">
+        <a href="mailto:{{ resume.email }}" style="color: #007BFF; text-decoration: none;">{{ resume.email }}</a> | 
+        {{ resume.phone }} | 
+        {{ resume.address }}
+        {% if resume.linkedin %} | <a href="{{ resume.linkedin }}" style="color: #007BFF; text-decoration: none;">LinkedIn</a>{% endif %}
+        {% if resume.github %} | <a href="{{ resume.github }}" style="color: #007BFF; text-decoration: none;">GitHub</a>{% endif %}
+        {% if resume.portfolio %} | <a href="{{ resume.portfolio }}" style="color: #007BFF; text-decoration: none;">Portfolio</a>{% endif %}
+    </p>
+
+    <hr style="border: 1px solid #ccc; margin-bottom: 20px;">
+
+    <!-- Professional Summary -->
+    <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">Professional Summary</h2>
+    <p style="font-size: 14px; color: #555; margin-bottom: 20px;">
+        {{ resume.professional_summary }}
+    </p>
+    
+    <hr style="border: 1px solid #ccc; margin-bottom: 20px;">
+
+    <!-- Skills Section -->
+    <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">Skills</h2>
+    <ul style="font-size: 14px; color: #555; margin-bottom: 20px; padding-left: 20px;">
+        {% for skill in resume.skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <hr style="border: 1px solid #ccc; margin-bottom: 20px;">
+
+    <!-- Work Experience -->
+    <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">Work Experience</h2>
+    {% for experience in work_experiences %}
+        <p style="font-size: 16px; font-weight: bold; margin: 5px 0;">
+            {{ experience.job_title }} | {{ experience.company }}
+        </p>
+        <p style="font-size: 14px; color: #777; margin: 2px 0;">
+            {{ experience.start_date }} - {% if experience.end_date %}{{ experience.end_date }}{% else %}Present{% endif %}
+        </p>
+        <p style="font-size: 14px; color: #555; margin-bottom: 15px;">
+            {{ experience.description }}
+        </p>
+    {% endfor %}
+
+    <hr style="border: 1px solid #ccc; margin-bottom: 20px;">
+
+    <!-- Education -->
+    <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">Education</h2>
+    {% for education in educations %}
+        <p style="font-size: 16px; font-weight: bold; margin: 5px 0;">
+            {{ education.degree }}
+        </p>
+        <p style="font-size: 14px; color: #777; margin: 2px 0;">
+            {{ education.institution }}, {{ education.start_year }} - {% if education.end_year %}{{ education.end_year }}{% else %}Present{% endif %}
+        </p>
+    {% endfor %}
+
+    <hr style="border: 1px solid #ccc; margin-bottom: 20px;">
+
+    <!-- Certifications -->
+    <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">Certifications</h2>
+    <ul style="font-size: 14px; color: #555; margin-bottom: 20px; padding-left: 20px;">
+        {% for cert in certifications %}
+            <li>{{ cert.name }} - {{ cert.issuing_organization }} ({{ cert.issue_date }})</li>
+        {% endfor %}
+    </ul>
+
+    <hr style="border: 1px solid #ccc; margin-bottom: 20px;">
+
+    <!-- Languages -->
+    <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">Languages</h2>
+    <ul style="font-size: 14px; color: #555; margin-bottom: 20px; padding-left: 20px;">
+        {% for lang in languages %}
+            <li>{{ lang.name }} - {{ lang.proficiency }}</li>
+        {% endfor %}
+    </ul>
+
+    <hr style="border: 1px solid #ccc; margin-bottom: 20px;">
+
+    <!-- Projects -->
+    <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">Projects</h2>
+    {% for project in projects %}
+        <p style="font-size: 16px; font-weight: bold; margin: 5px 0;">
+            {{ project.title }}
+        </p>
+        <p style="font-size: 14px; color: #777; margin-bottom: 5px;">
+            {{ project.description }}
+        </p>
+        <p style="font-size: 14px; margin-bottom: 15px;">
+            Technologies Used: {{ project.technologies_used|join:", " }}
+        </p>
+        {% if project.project_link %}
+            <p><a href="{{ project.project_link }}" style="color: #007BFF;">View Project</a></p>
+        {% endif %}
+    {% endfor %}
+
+    <hr style="border: 1px solid #ccc; margin-bottom: 20px;">
+
+    <!-- Download CV Button -->
+    <div style="text-align: right;">
+        <a href="{% url 'download_resume' resume.id %}" 
+           style="background-color: #007BFF; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">
+            Download CV (PDF)
+        </a>
+    </div>
+
+</body>
+</html> {% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ resume.full_name }} - Resume</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px;
+            color: #333;
+            line-height: 1.6;
+        }
+        h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        h2 {
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        p, li {
+            font-size: 14px;
+        }
+        .contact-info {
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .contact-info a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .experience-header, .education-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .sub-info {
+            font-size: 14px;
+            color: #777;
+            font-weight: normal;
+        }
+        ul.skills {
+            columns: 2;
+            margin-top: 10px;
+            padding-left: 18px;
+        }
+        .project-tech {
+            font-size: 13px;
+            margin: 3px 0;
+        }
+        .project-description {
+            font-size: 13px;
+            color: #555;
+            padding-left: 18px;
+            margin-top: 5px;
+        }
+        .cert-list {
+            list-style: none; /* disable default bullet */
+            padding-left: 0;
+        }
+
+        .cert-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            padding-left: 20px; /* space for the bullet */
+            margin-bottom: 6px;
+        }
+
+        .cert-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #333;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+
+        .download-btn {
+            text-align: right;
+            margin-top: 40px;
+        }
+        .download-btn a {
+            background-color: #000;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div style="text-align: center;">
+        <h1>{{ resume.full_name }}</h1>
+        <hr style="border: 2px solid #000; margin: 10px 0 5px 0;">
+        <hr style="margin: 0 0 20px 0;">
+    </div>
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+        <a href="mailto:{{ resume.email }}">{{ resume.email }}</a> |
+        {{ resume.phone }} |
+        {{ resume.address }}
+        {% if resume.linkedin %}| <a href="{{ resume.linkedin }}">LinkedIn</a>{% endif %}
+        {% if resume.github %}| <a href="{{ resume.github }}">GitHub</a>{% endif %}
+        {% if resume.portfolio %}| <a href="{{ resume.portfolio }}">Portfolio</a>{% endif %}
+    </div>
+
+    <!-- Professional Summary -->
+    <h2>Professional Summary</h2>
+    <p>{{ resume.professional_summary }}</p>
+
+    <!-- Skills -->
+    <h2>Skills</h2>
+    <ul class="skills">
+        {% for skill in resume.skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Work Experience -->
+    <h2>Work Experience</h2>
+    {% for experience in work_experiences %}
+        <div class="section">
+            <div class="experience-header">
+                <span>{{ experience.job_title }} | {{ experience.company }}</span>
+                <span class="sub-info">{{ experience.start_date }} - {% if experience.end_date %}{{ experience.end_date }}{% else %}Present{% endif %}</span>
+            </div>
+            <p>{{ experience.description }}</p>
+        </div>
+    {% endfor %}
+
+    <!-- Projects -->
+    {% if projects %}
+    <h2>Projects</h2>
+    {% for project in projects %}
+        <div class="section">
+            <strong style="font-size: 16px;">{{ project.title }}</strong><br>
+            <p class="project-tech"><strong>Technologies Used:</strong> {{ project.technologies_used|join:", " }}</p>
+            {% if project.description %}
+            <ul class="project-description">
+                {% for point in project.description.splitlines %}
+                    {% if point %}
+                        <li>{{ point }}</li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+            {% endif %}
+            {% if project.project_link %}
+            <a href="{{ project.project_link }}" style="font-size: 13px; color: #000;">View Project</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+    {% endif %}
+
+    <!-- Education -->
+    <h2>Education</h2>
+    {% for education in educations %}
+        <div class="section">
+            <div class="education-header">
+                <span>{{ education.degree }}</span>
+                <span class="sub-info">{{ education.start_year }} - {% if education.end_year %}{{ education.end_year }}{% else %}Present{% endif %}</span>
+            </div>
+            <p style="color: #555;">{{ education.institution }}</p>
+        </div>
+    {% endfor %}
+
+    <!-- Certifications -->
+    {% if certifications %}
+    <h2>Certifications</h2>
+    <ul class="cert-list">
+        {% for cert in certifications %}
+            <li>
+                <span>{{ cert.name }} - {{ cert.issuing_organization }}</span>
+                <span style="color: #777;">{{ cert.issue_date }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <!-- Languages -->
+    {% if languages %}
+    <h2>Languages</h2>
+    <ul>
+        {% for lang in languages %}
+            <li>{{ lang.name }} – {{ lang.proficiency }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <!-- Download Button -->
+    <div class="download-btn">
+        <a href="{% url 'download_resume' resume.id %}">Download CV (PDF)</a>
+    </div>
+
+</body>
+</html>

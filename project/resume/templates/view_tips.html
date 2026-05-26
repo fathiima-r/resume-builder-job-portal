@@ -1,0 +1,98 @@
+{% extends 'user_header.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: #f8fafc;
+    }
+
+    .card {
+        border-radius: 16px;
+        box-shadow: 0 6px 24px rgba(60, 72, 100, 0.08);
+        background-color: #ffffff;
+        padding: 30px;
+        margin-top: 40px;
+        margin-bottom: 40px;
+        border: none;
+    }
+
+    h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1e3a8a;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .list-group-item {
+        background-color: #f9fafb;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 20px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .list-group-item:hover {
+        background-color: #f1f5f9;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .tip-category {
+        font-weight: 600;
+        color: #6366f1;
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .tip-expert {
+        font-size: 14px;
+        color: #475569;
+    }
+
+    .tip-date {
+        font-size: 13px;
+        color: #94a3b8;
+        margin-bottom: 10px;
+    }
+
+    .tip-description {
+        font-size: 15px;
+        color: #334155;
+    }
+
+    @media (max-width: 768px) {
+        .card {
+            padding: 20px;
+        }
+        h2 {
+            font-size: 22px;
+        }
+        .tip-description {
+            font-size: 14px;
+        }
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="card">
+        <h2>💡 Tips from Experts</h2>
+        {% if tips %}
+            <div class="list-group">
+                {% for tip in tips %}
+                    <div class="list-group-item mb-3">
+                        <div class="tip-category">{{ tip.get_tip_category_display }}</div>
+                        <div class="tip-expert">👤 By: {{ tip.loginid.experts.name }} ({{ tip.loginid.email }})</div>
+                        <div class="tip-date">📅 Added on: {{ tip.created_at|date:"d-m-Y" }}</div>
+                        <div class="tip-description mt-2">{{ tip.description }}</div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center text-muted">📭 No tips available yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container mt-4"></div>
+
+{% endblock %}

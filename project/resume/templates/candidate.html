@@ -1,0 +1,282 @@
+{% extends 'index_header.html' %}
+{% block content %}
+<style>
+.card {
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    border: none;
+    background-color: #ffffff;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    padding: 40px 30px;
+    min-height: 650px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.card .card-header {
+    background-color: rgb(221, 92, 118);
+    color: #ffffff;
+    font-size: 1.6rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 18px;
+    border-bottom: none;
+    border-radius: 16px 16px 0 0;
+}
+.card label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+.card input,
+.card select,
+.card textarea {
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    transition: all 0.3s ease-in-out;
+    padding: 12px 16px;
+    font-size: 1rem;
+    width: 100%;
+    background-color: #fafafa;
+    height: 48px;
+    box-sizing: border-box;
+    appearance: none;
+    display: block;
+}
+.card input:focus,
+.card select:focus,
+.card textarea:focus {
+    border-color: rgb(221, 92, 118);
+    box-shadow: 0 0 0 3px rgba(221, 92, 118, 0.2);
+    outline: none;
+}
+.card .text-danger {
+    font-size: 0.85rem;
+    margin-top: 4px;
+    color: rgb(221, 92, 118);
+    display: none;
+}
+.card .btn-primary {
+    background-color: rgb(221, 92, 118);
+    border-color: rgb(221, 92, 118);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out;
+    width: 100%;
+}
+.card .btn-primary:hover {
+    background-color: rgb(200, 75, 100);
+    border-color: rgb(200, 75, 100);
+}
+.card .alert {
+    border-radius: 8px;
+    font-size: 0.95rem;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}
+.card .row {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+}
+.card .row .col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 10px;
+}
+.card .row .col-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+@media (max-width: 768px) {
+    .card .row .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+</style>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card">
+        <div class="card-header">Candidate Registration</div>
+        <div class="card-body">
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+
+          <form method="post" id="registerForm" novalidate>
+            {% csrf_token %}
+
+            <div class="row">
+              <div class="col-md-6">
+                <label for="id_name">Name</label>
+                {{ form.name }}
+                <div class="text-danger" id="nameError">Only letters, dots and spaces allowed</div>
+                {% if form.name.errors %}
+                  <div class="text-danger">{{ form.name.errors|striptags }}</div>
+                {% endif %}
+              </div>
+
+              <div class="col-md-6">
+                <label for="id_gender">Gender</label>
+                <div>
+                  {{ form.gender }}
+                </div>
+                <div class="text-danger" id="genderError">Please select gender</div>
+                {% if form.gender.errors %}
+                  <div class="text-danger">{{ form.gender.errors|striptags }}</div>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <label for="id_dob">Date of Birth</label>
+                {{ form.dob }}
+                <div class="text-danger" id="dobError">Please enter valid DOB</div>
+                {% if form.dob.errors %}
+                  <div class="text-danger">{{ form.dob.errors|striptags }}</div>
+                {% endif %}
+              </div>
+              <div class="col-md-6">
+                <label>Age</label>
+                <input type="text" id="calculated_age" class="form-control" readonly>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <label for="id_qualification">Qualification</label>
+                {{ form.qualification }}
+                <div class="text-danger" id="qualificationError">Please enter qualification</div>
+                {% if form.qualification.errors %}
+                  <div class="text-danger">{{ form.qualification.errors|striptags }}</div>
+                {% endif %}
+              </div>
+
+              <div class="col-md-6">
+                <label for="id_contactno">Contact Number</label>
+                {{ form.contactno }}
+                <div class="text-danger" id="contactError">Enter valid 10-digit number</div>
+                {% if form.contactno.errors %}
+                  <div class="text-danger">{{ form.contactno.errors|striptags }}</div>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <label for="id_email">Email</label>
+                {{ form2.email }}
+                <div class="text-danger" id="emailError">Enter valid email</div>
+                {% if form2.email.errors %}
+                  <div class="text-danger">{{ form2.email.errors|striptags }}</div>
+                {% endif %}
+              </div>
+              <div class="col-md-6">
+                <label for="id_password">Password</label>
+                {{ form2.password }}
+                <div class="text-danger" id="passwordError">Password must be 4–8 characters</div>
+                {% if form2.password.errors %}
+                  <div class="text-danger">{{ form2.password.errors|striptags }}</div>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary mt-3">Submit</button>
+              </div>
+            </div>
+          </form>
+
+          <script>
+          document.addEventListener('DOMContentLoaded', function () {
+            const name = document.getElementById('id_name');
+            const gender = document.getElementById('id_gender');
+            const dob = document.getElementById('id_dob');
+            const qualification = document.getElementById('id_qualification');
+            const contact = document.getElementById('id_contactno');
+            const email = document.getElementById('id_email');
+            const password = document.getElementById('id_password');
+            const ageField = document.getElementById('calculated_age');
+            const form = document.getElementById('registerForm');
+
+            function validate(input, regex, errorId) {
+              const val = input.value.trim();
+              const error = document.getElementById(errorId);
+              if (!regex.test(val)) {
+                error.style.display = 'block';
+                input.style.borderColor = 'red';
+                return false;
+              } else {
+                error.style.display = 'none';
+                input.style.borderColor = '#ccc';
+                return true;
+              }
+            }
+
+            function notEmpty(input, errorId) {
+              const val = input.value.trim();
+              const error = document.getElementById(errorId);
+              if (!val) {
+                error.style.display = 'block';
+                input.style.borderColor = 'red';
+                return false;
+              } else {
+                error.style.display = 'none';
+                input.style.borderColor = '#ccc';
+                return true;
+              }
+            }
+
+            // Age calculation
+            dob.addEventListener('change', function () {
+              const birth = new Date(this.value);
+              const today = new Date();
+              let age = today.getFullYear() - birth.getFullYear();
+              const m = today.getMonth() - birth.getMonth();
+              if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+              ageField.value = isNaN(age) ? '' : age;
+              notEmpty(dob, 'dobError');
+            });
+
+            // Real-time input validations
+            name.addEventListener('input', () => validate(name, /^[A-Za-z. ]{1,50}$/, 'nameError'));
+            gender.addEventListener('change', () => notEmpty(gender, 'genderError'));
+            qualification.addEventListener('input', () => notEmpty(qualification, 'qualificationError'));
+            contact.addEventListener('input', () => validate(contact, /^\d{10}$/, 'contactError'));
+            email.addEventListener('input', () => validate(email, /^[\w\.-]+@[a-zA-Z\d\.-]+\.[a-zA-Z]{2,6}$/, 'emailError'));
+            password.addEventListener('input', () => validate(password, /^.{4,8}$/, 'passwordError'));
+
+            // Form submit final validation
+            form.addEventListener('submit', function (e) {
+              let valid = true;
+              valid &= validate(name, /^[A-Za-z. ]{1,50}$/, 'nameError');
+              valid &= notEmpty(gender, 'genderError');
+              valid &= notEmpty(dob, 'dobError');
+              valid &= notEmpty(qualification, 'qualificationError');
+              valid &= validate(contact, /^\d{10}$/, 'contactError');
+              valid &= validate(email, /^[\w\.-]+@[a-zA-Z\d\.-]+\.[a-zA-Z]{2,6}$/, 'emailError');
+              valid &= validate(password, /^.{4,8}$/, 'passwordError');
+              if (!valid) e.preventDefault();
+            });
+          });
+          </script>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

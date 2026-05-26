@@ -1,0 +1,170 @@
+{% extends 'company_header.html' %}
+{% block content %}
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #e0f2ff, #f3f8ff);
+  }
+
+  .section-heading {
+    background: linear-gradient(90deg, #4f46e5, #3b82f6);
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 600;
+    text-align: center;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    margin-bottom: 50px;
+  }
+
+  .table {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  th {
+    background-color: #dce7ff;
+    color: #1d4ed8;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  th, td {
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    font-size: 15px;
+    vertical-align: middle;
+    text-align: center;
+  }
+
+  /* New Modern Blue-Glass View Button */
+  .btn-view-applicants {
+    background: linear-gradient(135deg, rgba(59,130,246,0.8), rgba(99,102,241,0.9));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    color: white;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    box-shadow: 0 6px 15px rgba(59,130,246,0.3);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-view-applicants:hover {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    box-shadow: 0 8px 20px rgba(59,130,246,0.5);
+    transform: translateY(-1px);
+  }
+
+  .read-more, .read-less {
+    color: #007bff;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 5px;
+  }
+
+  .full-desc {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .section-heading {
+      font-size: 24px;
+    }
+
+    th, td {
+      font-size: 13px;
+      padding: 12px;
+    }
+
+    .btn-view-applicants {
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+  }
+</style>
+
+<div class="container mt-5 mb-5">
+  <div class="card">
+    <h2 class="section-heading">👥 Applicants</h2>
+    <div class="row">
+      <div class="col-md-12">
+        {% if vacancies %}
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Job Name</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Last Date</th>
+                <th>Applicants</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for vacancy in vacancies %}
+                <tr>
+                  <td>{{ vacancy.job_name }}</td>
+                  <td>{{ vacancy.job_category }}</td>
+                  <td>
+                    {% if vacancy.job_description|length > 80 %}
+                      <span id="short-{{ vacancy.id }}">
+                        {{ vacancy.job_description|slice:":80" }}...
+                        <span class="read-more" onclick="toggleDesc({{ vacancy.id }}, true)">Read more</span>
+                      </span>
+                      <span id="full-{{ vacancy.id }}" class="full-desc">
+                        {{ vacancy.job_description|linebreaksbr }}
+                        <span class="read-less" onclick="toggleDesc({{ vacancy.id }}, false)">Read less</span>
+                      </span>
+                    {% else %}
+                      {{ vacancy.job_description|linebreaksbr }}
+                    {% endif %}
+                  </td>
+                  <td>{{ vacancy.lastdate|date:"d-m-Y" }}</td>
+                  <td>
+                    <a href="{% url 'applicantsview' vacancy.id %}" class="btn-view-applicants">
+                      View Applicants
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p class="text-center text-muted">🚫 No applicants yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleDesc(id, expand) {
+    const shortDesc = document.getElementById(`short-${id}`);
+    const fullDesc = document.getElementById(`full-${id}`);
+
+    if (expand) {
+      shortDesc.style.display = "none";
+      fullDesc.style.display = "inline";
+    } else {
+      shortDesc.style.display = "inline";
+      fullDesc.style.display = "none";
+    }
+  }
+</script>
+
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends 'user_header.html' %}
+{% block content %}
+
+<style>
+    .card {
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        background-color: #ffffff;
+        padding: 30px;
+        margin-top: 40px;
+        margin-bottom: 40px;
+        border: none;
+    }
+
+    h2 {
+        font-size: 26px;
+        font-weight: 600;
+        color: #1e40af;
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #334155;
+        font-size: 15px;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 15px;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+    }
+
+    .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 0.15rem rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary {
+        background-color: #2563eb;
+        border: none;
+        padding: 18px 28px;
+        font-size: 16px;
+        font-weight: 500;
+        border-radius: 10px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: #1d4ed8;
+    }
+
+    .center-btn {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .error-message {
+        color: #dc2626;
+        font-size: 14px;
+        margin-top: 6px;
+        display: none;
+    }
+
+    @media (max-width: 768px) {
+        h2 {
+            font-size: 22px;
+        }
+        .btn-primary {
+            padding: 9px 20px;
+            font-size: 15px;
+        }
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center">📨 Your Complaints</h2>
+    <div class="card mx-auto" style="max-width: 700px;">
+        <form id="complaintForm" method="post" novalidate>
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="subject" class="form-label">Subject</label>
+                <input type="text" id="subject" name="subject" class="form-control" placeholder="Enter the subject" required>
+                <div id="subjectError" class="error-message">Please enter a subject.</div>
+            </div>
+            <div class="mb-3">
+                <label for="complaint" class="form-label">Complaint</label>
+                <textarea id="complaint" name="complaint" class="form-control" rows="5" placeholder="Enter your complaint" required></textarea>
+                <div id="complaintError" class="error-message">Please enter your complaint.</div>
+            </div>
+            <div class="center-btn">
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('complaintForm');
+        const subject = document.getElementById('subject');
+        const complaint = document.getElementById('complaint');
+        const subjectError = document.getElementById('subjectError');
+        const complaintError = document.getElementById('complaintError');
+
+        function validateField(field, errorElement) {
+            if (field.value.trim() === '') {
+                errorElement.style.display = 'block';
+                field.classList.add('is-invalid');
+                return false;
+            } else {
+                errorElement.style.display = 'none';
+                field.classList.remove('is-invalid');
+                return true;
+            }
+        }
+
+        subject.addEventListener('input', () => validateField(subject, subjectError));
+        complaint.addEventListener('input', () => validateField(complaint, complaintError));
+
+        form.addEventListener('submit', function (e) {
+            const isSubjectValid = validateField(subject, subjectError);
+            const isComplaintValid = validateField(complaint, complaintError);
+
+            if (!isSubjectValid || !isComplaintValid) {
+                e.preventDefault(); // prevent form submission
+            }
+        });
+    });
+</script>
+
+{% endblock %}

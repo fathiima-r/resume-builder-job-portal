@@ -1,0 +1,121 @@
+{% extends 'user_header.html' %}
+{% block content %}
+
+<style>
+    h2 {
+        font-weight: 700;
+        color: #1e3a8a;
+        margin-bottom: 30px;
+    }
+
+    .card {
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease-in-out;
+        height: 100%;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+    }
+
+    .card-body {
+        padding: 24px;
+    }
+
+    .card-title {
+        font-size: 18px;
+        color: #6366f1;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .card-text {
+        font-size: 15px;
+        color: #334155;
+        margin-bottom: 6px;
+    }
+
+    .btn-primary {
+        background-color: #2563eb;
+        border: none;
+        border-radius: 8px;
+        font-weight: 500;
+        padding: 18px 26px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: #1d4ed8;
+    }
+
+    .input-group input {
+        border-radius: 8px 0 0 8px;
+    }
+
+    .input-group .btn {
+        border-radius: 0 8px 8px 0;
+    }
+
+    @media (max-width: 768px) {
+        .card-body {
+            padding: 16px;
+        }
+
+        .card-title {
+            font-size: 16px;
+        }
+
+        .card-text {
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            font-size: 14px;
+            padding: 8px 14px;
+        }
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center">👨‍🏫 Our Experts</h2>
+
+    <!-- Search Form -->
+    <form method="get" class="mb-4">
+        <div class="input-group">
+            <input 
+                type="text" 
+                name="field" 
+                value="{{ specialization_query }}" 
+                placeholder="🔍 Search by specialization..." 
+                class="form-control"
+            >
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </form>
+
+    <!-- Experts List -->
+    <div class="row mt-4">
+        {% for expert in experts %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="card-title">{{ expert.field }}</h5>
+                            <p class="card-text"><strong>Name:</strong> {{ expert.name }}</p>
+                            <p class="card-text"><strong>Companies Worked:</strong> {{ expert.companies_worked }}</p>
+                            <p class="card-text"><strong>Experience:</strong> {{ expert.experience }} years</p>
+                        </div>
+                        <div class="mt-3">
+                            <a href="{% url 'book_expert' expert.id %}" class="btn btn-primary w-100">📅 Book Appointment</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center text-muted mt-4">🙁 No experts found.</div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

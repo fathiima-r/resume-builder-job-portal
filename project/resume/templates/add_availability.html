@@ -1,0 +1,161 @@
+{% extends 'expert_header.html' %}
+{% block content %}
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+  }
+
+  .slot-container {
+    max-width: 600px;
+    margin: 50px auto;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+  }
+
+  h2 {
+    font-weight: 600;
+    color: #0d6efd;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .form-label {
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background-color: #0d6efd !important;
+    border-color: #0d6efd !important;
+    font-weight: 500;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 1.1rem;
+    color: #fff !important;
+
+    /* Override Bootstrap CSS variables to prevent peach */
+    --bs-btn-bg: #0d6efd !important;
+    --bs-btn-hover-bg: #0b5ed7 !important;
+    --bs-btn-border-color: #0d6efd !important;
+    --bs-btn-hover-border-color: #0b5ed7 !important;
+    --bs-btn-color: #fff !important;
+    --bs-btn-hover-color: #fff !important;
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus,
+  .btn-primary:active {
+    background-color: #0b5ed7 !important;
+    border-color: #0b5ed7 !important;
+    color: #fff !important;
+  }
+
+  .alert-info {
+    font-size: 14px;
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .footer-link {
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  .footer-link a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #0d6efd;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .footer-link a:hover {
+    background-color: #0b5ed7;
+  }
+</style>
+
+<div class="slot-container">
+  <h2>Add Available Slots</h2>
+
+  {% if messages %}
+    <div class="alert alert-info">
+      <ul class="mb-0">
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post" class="p-1">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="id_date" class="form-label">Date</label>
+      <input type="date" class="form-control" id="id_date" name="date" required>
+    </div>
+    <div class="mb-3">
+      <label for="id_start_time" class="form-label">Start Time</label>
+      <input type="time" class="form-control" id="id_start_time" name="start_time" required>
+    </div>
+    <div class="mb-3">
+      <label for="id_end_time" class="form-label">End Time</label>
+      <input type="time" class="form-control" id="id_end_time" name="end_time" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Add Slot</button>
+  </form>
+
+  <div class="footer-link mt-4">
+    <a href="{% url 'view_slots' %}">View All Available Slots</a>
+  </div>
+</div>
+
+<script>
+  document.querySelector('form').addEventListener('submit', function(e) {
+    const dateInput = document.getElementById('id_date');
+    const startInput = document.getElementById('id_start_time');
+    const endInput = document.getElementById('id_end_time');
+    const date = dateInput.value;
+    const start = startInput.value;
+    const end = endInput.value;
+
+    const now = new Date();
+    const todayStr = now.toISOString().slice(0, 10);
+
+    if (date && date < todayStr) {
+      e.preventDefault();
+      alert('Date cannot be in the past.');
+      return;
+    }
+
+    if (start && end && start >= end) {
+      e.preventDefault();
+      alert('Start time must be less than end time.');
+      return;
+    }
+
+    if (date === todayStr && start) {
+      const [h, m] = start.split(':');
+      const startDateTime = new Date();
+      startDateTime.setHours(Number(h), Number(m), 0, 0);
+      if (startDateTime <= now) {
+        e.preventDefault();
+        alert('Start time must be in the future.');
+        return;
+      }
+    }
+  });
+</script>
+{% endblock %}

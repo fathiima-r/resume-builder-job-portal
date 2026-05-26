@@ -1,0 +1,259 @@
+{% extends 'expert_header.html' %}
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(to right, #f6f6f8, #ffffff);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-wrapper {
+        max-width: 720px;
+        margin: 40px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #2c3e50;
+    }
+
+    form p {
+        margin-bottom: 18px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 10px 14px;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-sizing: border-box;
+    }
+
+    input[readonly],
+    input[disabled] {
+        background-color: #f1f1f1;
+    }
+
+    textarea[name="companies_worked"] {
+        height: 60px;
+        resize: vertical;
+    }
+
+    .alert {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+
+    .button-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .btn-custom {
+        padding: 17px 24px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        width: 48%;
+    }
+
+    .btn-blue {
+        background-color: #007bff;
+        color: white;
+        border: none;
+    }
+
+    .btn-blue:hover {
+        background-color: #0069d9;
+    }
+
+    .btn-grey {
+        background-color: #6c757d;
+        color: white;
+        border: none;
+    }
+
+    .btn-grey:hover {
+        background-color: #5a6268;
+    }
+
+    small.validation-error {
+        color: red;
+        display: none;
+        font-size: 0.85rem;
+    }
+
+    .custom-dropdown {
+        position: relative;
+    }
+
+    .custom-dropdown-toggle {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background-color: white;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    .custom-dropdown-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        display: none;
+        position: absolute;
+        width: 100%;
+        z-index: 999;
+        background-color: white;
+    }
+
+    .custom-dropdown-menu li {
+        padding: 10px 14px;
+        cursor: pointer;
+    }
+
+    .custom-dropdown-menu li:hover {
+        background-color: #f0f0f0;
+    }
+</style>
+
+<div class="form-wrapper">
+    <h2>Edit Your Details</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" id="expertForm">
+        {% csrf_token %}
+
+        <p>
+            {{ expert_form.name.label_tag }}
+            {{ expert_form.name }}
+            <small class="validation-error" id="name-error">Only letters, spaces, and full stops allowed</small>
+        </p>
+
+        <p>{{ expert_form.age.label_tag }} {{ expert_form.age }}</p>
+
+        <p>
+            {{ expert_form.gender.label_tag }}
+            <div class="custom-dropdown">
+                <div class="custom-dropdown-toggle">Select Gender</div>
+                <ul class="custom-dropdown-menu">
+                    <li data-value="male">Male</li>
+                    <li data-value="female">Female</li>
+                    <li data-value="others">Others</li>
+                </ul>
+                <input type="hidden" name="gender" value="{{ expert_form.gender.value }}">
+            </div>
+        </p>
+
+        <p>{{ expert_form.field.label_tag }} {{ expert_form.field }}</p>
+
+        <p>
+            {{ expert_form.experience.label_tag }}
+            {{ expert_form.experience }}
+            <small class="validation-error" id="exp-error">Experience must be a number</small>
+        </p>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                document.getElementById("id_experience").setAttribute("placeholder", "Experience in years");
+            });
+        </script>
+
+        <p>{{ expert_form.contactno.label_tag }} {{ expert_form.contactno }}</p>
+
+        <p>{{ expert_form.companies_worked.label_tag }} {{ expert_form.companies_worked }}</p>
+
+        <p>
+            {{ login_form.email.label_tag }}
+            <input type="text" value="{{ login_form.email.value }}" readonly disabled class="form-control">
+            <input type="hidden" name="email" value="{{ login_form.email.value }}">
+        </p>
+
+        <p>
+            {{ login_form.password.label_tag }}
+            {{ login_form.password }}
+            <small class="validation-error" id="password-error">Password must be 3 to 8 characters</small>
+        </p>
+
+        <div class="button-row">
+            <button type="submit" class="btn btn-custom btn-blue">Save Changes</button>
+            <a href="{% url 'candidatepage' %}" class="btn btn-custom btn-grey">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toggle = document.querySelector(".custom-dropdown-toggle");
+        const menu = document.querySelector(".custom-dropdown-menu");
+        const input = document.querySelector("input[name='gender']");
+
+        if (toggle && menu && input) {
+            toggle.addEventListener("click", () => {
+                menu.style.display = menu.style.display === "block" ? "none" : "block";
+            });
+
+            document.querySelectorAll(".custom-dropdown-menu li").forEach(function (item) {
+                item.addEventListener("click", function () {
+                    toggle.textContent = this.textContent;
+                    input.value = this.getAttribute("data-value");
+                    menu.style.display = "none";
+                });
+            });
+
+            document.addEventListener("click", function (e) {
+                if (!e.target.closest(".custom-dropdown")) {
+                    menu.style.display = "none";
+                }
+            });
+
+            const selected = input.value;
+            if (selected) {
+                toggle.textContent = selected.charAt(0).toUpperCase() + selected.slice(1);
+            }
+        }
+
+        const nameInput = document.getElementById("id_name");
+        const expInput = document.getElementById("id_experience");
+        const passInput = document.getElementById("id_password");
+
+        nameInput.addEventListener("input", function () {
+            const valid = /^[A-Za-z.\s]{2,}$/.test(nameInput.value);
+            document.getElementById("name-error").style.display = valid ? "none" : "block";
+        });
+
+        expInput.addEventListener("input", function () {
+            const valid = /^\d+$/.test(expInput.value);
+            document.getElementById("exp-error").style.display = valid ? "none" : "block";
+        });
+
+        passInput.addEventListener("input", function () {
+            const length = passInput.value.length;
+            const valid = length >= 3 && length <= 8;
+            document.getElementById("password-error").style.display = valid ? "none" : "block";
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'admin_header.html' %}
+{% block content %}
+{% comment %} {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Add Reply</title>
+    <link href="{% static 'user/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+</head>
+<body> {% endcomment %}
+    <div class="container mb-5">
+        <h2 class="text-center">Add Reply</h2>
+        <div class="card mt-4">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="complaint" class="form-label">Complaint</label>
+                        <textarea id="complaint" class="form-control" rows="5" readonly>{{ complaint.complaint }}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="reply" class="form-label">Reply</label>
+                        <textarea id="reply" name="reply" class="form-control" rows="5" placeholder="Enter your reply">{{ complaint.reply }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary d-block mx-auto">Submit Reply</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+{% comment %} </body>
+</html> {% endcomment %}

@@ -1,0 +1,154 @@
+{% extends 'expert_header.html' %}
+{% block content %}
+<style>
+  body {
+    background-color: #f1f5f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .tip-wrapper {
+    max-width: 600px;
+    margin: 50px auto;
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  }
+
+  .tip-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 30px;
+  }
+
+  .form-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #334155;
+  }
+
+  .form-group {
+    margin-bottom: 24px;
+  }
+
+  .form-control,
+  select,
+  textarea {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-size: 15px;
+    background-color: #f9fafb;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .form-control:focus,
+  textarea:focus,
+  select:focus {
+    border-color: #3b82f6;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  }
+
+  .btn-submit {
+    display: inline-block;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    transition: background-color 0.3s, box-shadow 0.3s;
+  }
+
+  .btn-submit:hover {
+    background-color: #1e40af;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+  }
+
+  .icon {
+    margin-right: 8px;
+    color: #2563eb;
+  }
+
+  .flex-label-select {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .error-message {
+    color: #dc2626;
+    font-size: 14px;
+    margin-top: 4px;
+    margin-left: 2px;
+    display: none;
+  }
+  .error-message.active {
+    display: block;
+  }
+</style>
+
+<div class="tip-wrapper">
+  <h2 class="tip-title"><i class="fas fa-lightbulb icon"></i> Add a New Tip</h2>
+  <form method="post" id="tipForm" novalidate>
+    {% csrf_token %}
+
+    <div class="form-group">
+      <div class="flex-label-select">
+        <label for="id_tip_category" class="form-label" style="margin-bottom: 0;">Tip Category</label>
+        {{ form.tip_category }}
+      </div>
+      <div id="tipCategoryError" class="error-message">
+        Please select a tip category.
+      </div>
+      {% if form.tip_category.errors %}
+        <div class="error-message active">
+          {{ form.tip_category.errors.0 }}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="form-group">
+      <label for="id_description" class="form-label">Tip Description</label>
+      {{ form.description }}
+    </div>
+
+    <button type="submit" class="btn-submit">
+      <i class="fas fa-plus-circle icon"></i> Submit Tip
+    </button>
+  </form>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('tipForm');
+    const tipCategory = document.getElementById('id_tip_category');
+    const errorDiv = document.getElementById('tipCategoryError');
+
+    function validateTipCategory() {
+      if (!tipCategory.value) {
+        errorDiv.classList.add('active');
+        return false;
+      } else {
+        errorDiv.classList.remove('active');
+        return true;
+      }
+    }
+
+    tipCategory.addEventListener('change', validateTipCategory);
+
+    form.addEventListener('submit', function (e) {
+      if (!validateTipCategory()) {
+        e.preventDefault();
+        tipCategory.focus();
+      }
+    });
+  });
+</script>
+{% endblock %}

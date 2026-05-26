@@ -1,0 +1,20 @@
+{% extends 'company_header.html' %}
+{% block content %}
+<div class="container mt-5 mb-5">
+    <h2 class="text-center mb-4">Edit Complaint</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Subject</label>
+            <input type="text" name="subject" class="form-control" value="{{ complaint.subject }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Complaint</label>
+            <textarea name="complaint" class="form-control" rows="4" required>{{ complaint.complaint }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a href="{% url 'company_view_complaints' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

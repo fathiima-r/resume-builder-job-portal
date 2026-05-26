@@ -1,0 +1,246 @@
+python
+java
+javascript
+typescript
+c
+c++
+c#
+go
+ruby
+rust
+php
+swift
+kotlin
+scala
+html
+css
+sass
+less
+sql
+mysql
+postgresql
+sqlite
+oracle
+mongodb
+redis
+firebase
+aws
+azure
+google cloud
+docker
+kubernetes
+ansible
+jenkins
+terraform
+linux
+unix
+windows server
+bash
+powershell
+shell scripting
+git
+github
+bitbucket
+gitlab
+jira
+confluence
+notion
+react
+angular
+vue
+next.js
+nuxt.js
+svelte
+jquery
+bootstrap
+tailwind css
+material ui
+ant design
+chakra ui
+flutter
+dart
+react native
+android
+ios
+xcode
+android studio
+firebase
+tensorflow
+keras
+pytorch
+scikit-learn
+opencv
+pandas
+numpy
+matplotlib
+seaborn
+nltk
+hugging face
+transformers
+machine learning
+deep learning
+data science
+data analysis
+data engineering
+data visualization
+big data
+apache spark
+hadoop
+etl
+airflow
+tableau
+power bi
+excel
+matplotlib
+scipy
+statsmodels
+snowflake
+databricks
+d3.js
+plotly
+sql server
+elasticsearch
+logstash
+kibana
+splunk
+prometheus
+grafana
+rest api
+graphql
+soap
+websockets
+postman
+swagger
+openapi
+json
+xml
+jwt
+oauth
+saml
+web security
+penetration testing
+ethical hacking
+owasp
+ssl
+tls
+authentication
+authorization
+devops
+ci/cd
+unit testing
+integration testing
+selenium
+cypress
+playwright
+jest
+mocha
+chai
+junit
+testng
+robot framework
+phpunit
+load testing
+performance testing
+metabase
+lookml
+snowplow
+google analytics
+firebase analytics
+segment
+mixpanel
+amplitude
+product analytics
+mobile testing
+responsive design
+accessibility
+wcag
+agile
+scrum
+kanban
+project management
+product management
+system design
+microservices
+monolith
+event driven architecture
+message queue
+rabbitmq
+apache kafka
+serverless
+lambda
+cloud functions
+cloud run
+firebase functions
+edge computing
+cdn
+cloudflare
+vercel
+netlify
+nginx
+apache
+iis
+web hosting
+wordpress
+drupal
+joomla
+magento
+shopify
+woocommerce
+salesforce
+zoho
+hubspot
+erp
+sap
+oracle ebs
+quickbooks
+twilio
+sendgrid
+stripe
+razorpay
+paypal
+braintree
+square
+razorpay
+web scraping
+beautifulsoup
+scrapy
+selenium
+automation
+scripting
+technical writing
+documentation
+api design
+system integration
+low code
+no code
+bubble
+webflow
+power apps
+zapier
+make.com
+iot
+raspberry pi
+arduino
+robotics
+blockchain
+solidity
+ethereum
+smart contracts
+nft
+web3
+crypto
+ai
+nlp
+llm
+chatbot
+openai
+gpt
+langchain
+pinecone
+faiss
+vector db
+sqlite
+mongodb
+dynamodb
+couchdb
+neo4j

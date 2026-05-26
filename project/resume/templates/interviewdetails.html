@@ -1,0 +1,139 @@
+{% extends 'user_header.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .card {
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+        background-color: #fff;
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+
+    h2 {
+        font-size: 28px;
+        font-weight: 600;
+        text-align: center;
+        color: #1e40af;
+        margin-bottom: 30px;
+    }
+
+    .table th {
+        background-color: #f1f5f9;
+        font-weight: 600;
+        color: #1e3a8a;
+        text-align: center;
+    }
+
+    .table td {
+        text-align: center;
+        font-size: 16px;
+        vertical-align: middle;
+    }
+
+    .badge {
+        font-size: 14px;
+        padding: 8px 12px;
+        border-radius: 12px;
+    }
+
+    .btn-attend {
+        background-color: #2563eb;
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-attend:hover:enabled {
+        background-color: #1d4ed8;
+        color: white;
+    }
+
+    .btn-attend:disabled {
+        background-color: #cbd5e1;
+        cursor: not-allowed;
+    }
+
+    .alert {
+        margin-top: 20px;
+    }
+</style>
+
+<div class="container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card">
+        <h2>📋 Interview Details</h2>
+
+        <div class="mb-3">
+            <h5><strong>Job:</strong> {{ application.vacancyid.job_name }}</h5>
+            <h5><strong>Company:</strong> {{ application.vacancyid.loginid.company.business_name }}</h5>
+            <h5><strong>Company Email:</strong> {{ application.vacancyid.loginid.email }}</h5>
+        </div>
+
+        <hr>
+
+        {% if interview %}
+            <table class="table table-bordered mt-4">
+                <thead>
+                    <tr>
+                        <th>Interview Date</th>
+                        <th>Interview Time</th>
+                        <th>Description</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ interview.interview_date }}</td>
+                        <td>{{ interview.interview_time }}</td>
+                        <td>{{ interview.interview_descr }}</td>
+                        <td>
+                            {% if interview.interview_result_status == "Selected" %}
+                                <span class="badge bg-success">Selected ✅</span>
+                            {% elif interview.interview_result_status == "Rejected" %}
+                                <span class="badge bg-danger">Rejected ❌</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Pending ⏳</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="text-center mt-4">
+                {% comment %} Disable Attend Interview button if time not yet arrived or status is not pending {% endcomment %}
+                {% now "Y-m-d H:i:s" as current_time %}
+                {% with interview.interview_date|stringformat:"s" as int_date %}
+                {% with interview.interview_time|stringformat:"s" as int_time %}
+                    {% if interview.interview_result_status != "Pending" %}
+                        <a href="#" class="btn-attend" style="background-color: #cbd5e1; color: #6b7280; cursor: not-allowed;" disabled>
+                            Interview Completed
+                        </a>
+                    {% elif current_time >= int_date|stringformat:"s"|add:" "|add:int_time %}
+                        <a href="{% url 'api' %}" class="btn-attend">🎥 Attend Interview</a>
+                    {% else %}
+                        <a href="#" class="btn-attend" style="background-color: #cbd5e1; color: #6b7280; cursor: not-allowed;" disabled>
+                            Wait for the Interview to Start
+                        </a>
+                    {% endif %}
+                {% endwith %}
+                {% endwith %}
+            </div>
+        {% else %}
+            <p class="text-center text-muted mt-4">No interview scheduled for this job.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

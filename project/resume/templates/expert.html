@@ -1,0 +1,283 @@
+{% extends 'index_header.html' %}
+{% block content %}
+
+<style>
+.card {
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+    border: none;
+    background-color: #fff;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    padding: 30px 24px;
+}
+.card-header {
+    background: rgb(221, 92, 118);
+    color: #fff;
+    border-radius: 16px 16px 0 0;
+    text-align: center;
+    border-bottom: none;
+    padding: 16px 0 8px 0;
+}
+.card-header h2 {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.card label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    font-size: 0.97rem;
+}
+.card input,
+.card textarea {
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    transition: all 0.3s;
+    padding: 12px 16px;
+    font-size: 1rem;
+    width: 100%;
+    background: #fafafa;
+    height: 48px;
+    box-sizing: border-box;
+}
+.card textarea {
+    resize: none;
+    height: 60px !important;
+}
+.card input:focus,
+.card textarea:focus {
+    border-color: rgb(221, 92, 118);
+    box-shadow: 0 0 0 3px rgba(221,92,118,0.15);
+    outline: none;
+}
+.btn-block {
+    background: rgb(221, 92, 118);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    width: 100%;
+    transition: background 0.3s;
+}
+.btn-block:hover {
+    background: rgb(200, 75, 100);
+}
+.validation-error {
+    color: red;
+    font-size: 0.85rem;
+    display: none;
+    margin-top: 5px;
+}
+.custom-dropdown {
+    position: relative;
+    background: #fafafa;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    user-select: none;
+    height: 48px;
+}
+.custom-dropdown .selected {
+    font-size: 1rem;
+    color: #555;
+}
+.custom-dropdown .options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #ccc;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    display: none;
+    z-index: 10;
+}
+.custom-dropdown .options li {
+    padding: 10px 16px;
+    cursor: pointer;
+}
+.custom-dropdown .options li:hover {
+    background: #f3f3f3;
+}
+.custom-dropdown.open .options {
+    display: block;
+}
+</style>
+
+<div class="container mt-3 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Experts Registration</h2>
+                </div>
+                <div class="card-body">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post" id="expertForm">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_name">Name</label>
+                                {{ form4.name }}
+                                <div class="validation-error" id="nameError">Only letters, spaces, and dots allowed</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_age">Age</label>
+                                {{ form4.age }}
+                                <div class="validation-error" id="ageError">Enter a valid age (18–99)</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Gender</label>
+                                <div class="custom-dropdown" id="genderDropdown">
+                                    <div class="selected">Select Gender</div>
+                                    <ul class="options">
+                                        <li data-value="">Select Gender</li>
+                                        <li data-value="male">Male</li>
+                                        <li data-value="female">Female</li>
+                                        <li data-value="other">Other</li>
+                                    </ul>
+                                </div>
+                                <input type="hidden" name="gender" id="genderValue" required>
+                                <div class="validation-error" id="genderError">Please select a gender</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_field">Field of Expertise</label>
+                                {{ form4.field }}
+                                <div class="validation-error" id="fieldError">This field is required</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_experience">Experience (in years)</label>
+                                {{ form4.experience }}
+                                <div class="validation-error" id="expError">Minimum 3 years required</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_contactno">Contact Number</label>
+                                {{ form4.contactno }}
+                                <div class="validation-error" id="contactError">Must be a 10-digit number</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_companies_worked">Companies & Years Worked</label>
+                            {{ form4.companies_worked }}
+                            <div class="validation-error" id="companyError">This field is required</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_email">Email</label>
+                                {{ form2.email }}
+                                <div class="validation-error" id="emailError">Enter a valid email</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_password">Password</label>
+                                {{ form2.password }}
+                                <div class="validation-error" id="passwordError">4 to 8 characters only</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button type="submit" class="btn btn-block mt-3">Register</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    function validateField(condition, errorId) {
+        const error = document.getElementById(errorId);
+        if (condition) {
+            error.style.display = "none";
+            return true;
+        } else {
+            error.style.display = "block";
+            return false;
+        }
+    }
+
+    const name = document.getElementById("id_name");
+    const age = document.getElementById("id_age");
+    const genderVal = document.getElementById("genderValue");
+    const field = document.getElementById("id_field");
+    const exp = document.getElementById("id_experience");
+    const contact = document.getElementById("id_contactno");
+    const company = document.getElementById("id_companies_worked");
+    const email = document.getElementById("id_email");
+    const password = document.getElementById("id_password");
+
+    const dropdown = document.getElementById('genderDropdown');
+    const selected = dropdown.querySelector('.selected');
+    const options = dropdown.querySelectorAll('.options li');
+
+    selected.addEventListener('click', function () {
+        dropdown.classList.toggle('open');
+    });
+
+    options.forEach(option => {
+        option.addEventListener('click', function () {
+            selected.textContent = this.textContent;
+            genderVal.value = this.getAttribute('data-value');
+            dropdown.classList.remove('open');
+            validateField(genderVal.value !== "", "genderError");
+        });
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove('open');
+        }
+    });
+
+    name.addEventListener("input", () => validateField(/^[A-Za-z.\s]+$/.test(name.value), "nameError"));
+    age.addEventListener("input", () => validateField(age.value >= 18 && age.value <= 99, "ageError"));
+    field.addEventListener("input", () => validateField(field.value.trim() !== "", "fieldError"));
+    exp.addEventListener("input", () => validateField(exp.value >= 3, "expError"));
+    contact.addEventListener("input", () => validateField(/^\d{10}$/.test(contact.value), "contactError"));
+    company.addEventListener("input", () => validateField(company.value.trim() !== "", "companyError"));
+    email.addEventListener("input", () => validateField(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value), "emailError"));
+    password.addEventListener("input", () => validateField(password.value.length >= 4 && password.value.length <= 8, "passwordError"));
+
+    document.getElementById('expertForm').addEventListener('submit', function (e) {
+        const valid = [
+            validateField(/^[A-Za-z.\s]+$/.test(name.value), "nameError"),
+            validateField(age.value >= 18 && age.value <= 99, "ageError"),
+            validateField(genderVal.value !== "", "genderError"),
+            validateField(field.value.trim() !== "", "fieldError"),
+            validateField(exp.value >= 3, "expError"),
+            validateField(/^\d{10}$/.test(contact.value), "contactError"),
+            validateField(company.value.trim() !== "", "companyError"),
+            validateField(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value), "emailError"),
+            validateField(password.value.length >= 4 && password.value.length <= 8, "passwordError")
+        ];
+        if (valid.includes(false)) {
+            e.preventDefault(); // block only if validation fails
+        }
+    });
+});
+</script>
+
+{% endblock %}
