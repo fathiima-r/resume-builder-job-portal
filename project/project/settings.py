@@ -15,8 +15,7 @@ import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-NEMOTRON_API_KEY = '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'
-# NEMOTRON_API_KEY = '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'
+NEMOTRON_API_KEY = os.getenv("NVIDIA_API_KEY")
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
